@@ -37,26 +37,27 @@ metadata = json.loads((root/'downloads.json').read_text(encoding='utf-8'))
 assert len(metadata['files']) == 10
 assert 'release_preparation' not in metadata
 stable = metadata['stable']
-assert stable['version'] == '2.4.0' and stable['status'] == 'stable'
-assert stable['windows_version'] == '2.4.0' and stable['android_version'] == '2.4.0'
+assert stable['version'] == '2.5.0' and stable['status'] == 'stable'
+assert stable['windows_version'] == '2.5.0' and stable['android_version'] == '2.4.0'
 assert stable['module_version'] == '0.1.6'
-assert stable['server_version'] == '2.4.0' and stable['client_version'] == '2.4.0' and stable['ui_only'] is False
+assert stable['server_version'] == '2.5.0' and stable['client_version'] == '2.5.0' and stable['ui_only'] is False
 assert stable['brand'] == 'Project Beam' and stable['application'] == 'Beam'
-assert stable['wan_video_tested'] is False and stable['media_pipeline_changed'] is True
-assert stable['media_transport_changed'] is False and stable['encoder_presets_changed'] is False
-assert stable['network_adaptation_changed'] is True and stable['network_policy_revision'] == 13
-assert re.fullmatch(r'[a-f0-9]{40}', stable['source_commit'])
+assert stable['wan_video_tested'] is False
+assert re.fullmatch(r'[a-f0-9]{40}', stable['source_base_commit'])
 assert len(set(stable['sources'])) == 3
 stable_sources = [x for x in metadata['sources'] if x['name'] in stable['sources']]
 assert len(stable_sources) == 3
 for item in stable_sources:
     module = item['name'].startswith('BeamConnect-')
     android = item['name'].startswith('Beam-Android-')
-    key = 'module_source_commit' if module else 'android_source_commit' if android else 'source_commit'
-    assert item['source_commit'] == stable[key]
+    if module or android:
+        key = 'module_source_commit' if module else 'android_source_commit'
+        assert item['source_commit'] == stable[key]
+    else:
+        assert item['source_base_commit'] == stable['source_base_commit']
     assert item['tag'] == (stable['module_tag'] if module else stable['android_tag'] if android else stable['tag'])
     assert item['file_count'] > 100
-assert set(x['name'] for x in stable_sources) == {'Beam-Windows-2.4.0-source.tar.gz','Beam-Android-2.4.0-source.tar.gz','BeamConnect-0.1.6-source.tar.gz'}
+assert set(x['name'] for x in stable_sources) == {'Beam-Windows-2.5.0-source.tar.gz','Beam-Android-2.4.0-source.tar.gz','BeamConnect-0.1.6-source.tar.gz'}
 preview = metadata['preview']
 assert preview['status'] == 'prerelease' and preview['wan_video_tested'] is False
 assert len(preview['files']) == 10 and len(preview['sources']) == 3
@@ -73,7 +74,8 @@ for item in current:
 known_downloads = {item['url'] for item in current}
 known_downloads.update(item['url'] for item in metadata['sources'] if 'url' in item)
 known_downloads.update('https://github.com/JughoDorf/beam-site/releases/download/' + item['tag'] + '/SHA256SUMS.txt' for item in current)
-known_downloads.update([preview['instructions_url'], stable['instructions_url'], stable['checksums_url']])
+known_downloads.update([preview['instructions_url'], stable['instructions_url'], stable['checksums_url'],
+    'https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/INSTALL-BEAM-ru.md'])
 dns = json.loads((root/'beamdns-downloads.json').read_text(encoding='utf-8'))
 assert dns['product'] == 'BeamDNS' and dns['brand'] == 'Project Beam'
 assert dns['status'] == 'beta' and dns['version'] == '0.11.0-beta.1'
@@ -100,7 +102,7 @@ known_downloads.add(mod_file['url'])
 assert set(pages) == {'index.html', 'beam.html', 'beamdns.html', 'sources.html', 'mods.html'}
 assert all('mods.html' in page.links for page in pages.values())
 assert 'Project Beam — программы' in (root/'index.html').read_text(encoding='utf-8')
-assert 'BeamSetup-2.4.0.exe' in (root/'beam.html').read_text(encoding='utf-8')
+assert 'BeamSetup-2.5.0.exe' in (root/'beam.html').read_text(encoding='utf-8')
 for filename, page in pages.items():
     for link in page.links:
         if '/releases/download/' in link:
@@ -115,7 +117,7 @@ assert set(x['name'] for x in preview['files']) == {
 assert set(x['name'] for x in preview['sources']) == {
     'Beam-Windows-2.2.1-source.tar.gz', 'Beam-Android-2.2.1-source.tar.gz', 'BeamEasyTier-0.1.4-source.tar.gz'}
 assert set(x['name'] for x in metadata['files']) == {
-    'BeamSetup-2.4.0.exe', 'BeamServerSetup-2.4.0.exe', 'BeamClientSetup-2.4.0.exe',
+    'BeamSetup-2.5.0.exe', 'BeamServerSetup-2.5.0.exe', 'BeamClientSetup-2.5.0.exe',
     'BeamConnectSetup-0.1.6.exe', 'BeamConnect-0.1.6-windows-x64.zip',
     *('BeamAndroid-2.4.0-' + abi + '.apk' for abi in ['arm32','arm64','universal','x86','x86_64'])}
 assert 'JughoDorf/Beam/releases/' not in (root/'index.html').read_text(encoding='utf-8')
