@@ -23,6 +23,8 @@ for filename, page in pages.items():
     for link in page.links:
         url = urlsplit(link)
         if url.scheme or url.netloc:
+            if filename == 'mods.html' and link == 'https://www.nexusmods.com/liesofp/mods/554':
+                continue
             assert url.scheme == 'https' and url.netloc == 'github.com', link
             assert url.path.startswith('/JughoDorf/beam-site'), 'Unexpected repository: ' + link
             continue
@@ -99,6 +101,14 @@ assert mod_file['url'] == 'https://github.com/JughoDorf/beam-site/releases/downl
 assert mod_file['url'] in pages['mods.html'].links and mod_file['url'] not in known_downloads
 assert mod_file['sha256'] in (root/'mods.html').read_text(encoding='utf-8')
 known_downloads.add(mod_file['url'])
+for release in mods['additional_releases']:
+    assert release['status'] == 'prerelease' and release['files']
+    for item in release['files']:
+        assert item['bytes'] > 0 and re.fullmatch(r'[a-f0-9]{64}', item['sha256'])
+        assert item['url'] == 'https://github.com/JughoDorf/beam-site/releases/download/' + release['tag'] + '/' + item['name']
+        assert item['url'] in pages['mods.html'].links and item['url'] not in known_downloads
+        assert item['sha256'] in (root/'mods.html').read_text(encoding='utf-8')
+        known_downloads.add(item['url'])
 assert set(pages) == {'index.html', 'beam.html', 'beamdns.html', 'sources.html', 'mods.html'}
 assert all('mods.html' in page.links for page in pages.values())
 assert 'Project Beam — программы' in (root/'index.html').read_text(encoding='utf-8')
@@ -132,4 +142,4 @@ for node in nodes:
     assert not re.fullmatch(r'[0-9.]+', address.hostname)
     assert 1 <= address.port <= 65535
 assert 'public.easytier.cn' not in nodes
-print('PASS: five pages, Beam stable and preview downloads, separate BeamDNS and SH2 LAN prereleases, source links and SHA-256')
+print('PASS: five pages, app and mod downloads, source links and SHA-256')
