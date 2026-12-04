@@ -1,31 +1,15 @@
 {
-  "product": "Silent Hill 2 Remake LAN",
-  "version": "0.2.0-preview.2",
+  "product": "Lies of P LAN Co-op",
+  "version": "Beta 7 — Overture",
   "status": "prerelease",
-  "tag": "sh2-lan-v0.2.0-preview.2",
+  "tag": "lies-of-p-beta-7-overture",
+  "protocol": 93,
   "files": [
     {
-      "name": "SH2-LAN-0.2.0-preview.2.zip",
-      "bytes": 17219811,
-      "sha256": "2b874502d12f5baea146188bffe95663fcc8e0817e5f562a86ec22254f040f55",
-      "url": "https://github.com/JughoDorf/beam-site/releases/download/sh2-lan-v0.2.0-preview.2/SH2-LAN-0.2.0-preview.2.zip"
-    }
-  ],
-  "additional_releases": [
-    {
-      "product": "Lies of P LAN Co-op",
-      "version": "Beta 7 — Overture",
-      "status": "prerelease",
-      "tag": "lies-of-p-beta-7-overture",
-      "protocol": 93,
-      "files": [
-        {
-          "name": "LiesOfP-LAN-Coop-Beta-7-Overture.zip",
-          "bytes": 58493592,
-          "sha256": "fe07f4279582a7d9f0a031df033834150f1fead463acd0aeee35ac9f917f78e2",
-          "url": "https://github.com/JughoDorf/beam-site/releases/download/lies-of-p-beta-7-overture/LiesOfP-LAN-Coop-Beta-7-Overture.zip"
-        }
-      ]
+      "name": "LiesOfP-LAN-Coop-Beta-7-Overture.zip",
+      "bytes": 58493592,
+      "sha256": "fe07f4279582a7d9f0a031df033834150f1fead463acd0aeee35ac9f917f78e2",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/lies-of-p-beta-7-overture/LiesOfP-LAN-Coop-Beta-7-Overture.zip"
     }
   ]
 }

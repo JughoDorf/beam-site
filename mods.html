@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Моды для игр | Project Beam</title>
-  <meta name="description" content="Кооперативные моды Project Beam для Lies of P: Overture и Silent Hill 2 Remake. Загрузки, совместимость и инструкции.">
+  <meta name="description" content="Lies of P LAN Co-op с поддержкой Overture. Загрузка, совместимость и инструкция по подключению.">
   <link rel="icon" href="assets/beam.png">
   <link rel="stylesheet" href="assets/site.css?v=20261029-stable240">
   <link rel="stylesheet" href="assets/project.css?v=mods-010">
-  <link rel="stylesheet" href="assets/mods.css?v=overture-1">
+  <link rel="stylesheet" href="assets/mods.css?v=overture-2">
 </head>
 <body class="mods-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -74,40 +74,6 @@
       </aside>
     </section>
 
-    <section class="mods-other" aria-labelledby="other-title">
-      <h2 id="other-title">Другие моды</h2>
-      <article class="mods-release" id="silent-hill-2" aria-labelledby="sh2-title">
-        <div class="mod-other-header">
-          <div>
-            <p class="mod-version">Тестовая версия 0.2.0-preview.2</p>
-            <h3 id="sh2-title">Silent Hill 2 Remake LAN</h3>
-            <p>Локальный кооператив на двоих. Сеанс создаётся в меню F8, напарник подключается по IPv4.</p>
-          </div>
-          <div class="mod-other-download">
-            <a class="mod-outline" href="https://github.com/JughoDorf/beam-site/releases/download/sh2-lan-v0.2.0-preview.2/SH2-LAN-0.2.0-preview.2.zip">Скачать ZIP</a>
-            <span>17,2 МБ · Windows x64</span>
-          </div>
-        </div>
-        <p>Вход в сеанс и загрузка стартовой площадки проверены на двух экземплярах игры на одном ПК. Проверка на разных ПК и прохождение кампании ещё впереди.</p>
-        <details class="mods-checksums">
-          <summary>Установка Silent Hill 2 Remake LAN</summary>
-          <ol>
-            <li>Закройте игру и распакуйте ZIP. Запустите <code>Install-UE4SS.cmd</code>, укажите папку игры и дождитесь подтверждения. Скопируйте <code>SHProto</code> из архива в папку игры с объединением папок.</li>
-            <li>Запустите игру обычным способом. Хост начинает новую игру и после вступления открывает <strong>F8 → Сетевая игра</strong>, вводит свой IPv4, задаёт код и создаёт сеанс.</li>
-            <li>Когда меню покажет «Хост готов», гость открывает <strong>F8 → Сетевая игра</strong> из главного меню, вводит тот же IP и код и подключается.</li>
-          </ol>
-          <p>Игра использует UDP 7777, загрузка окружения и проверка кода идут через TCP 27772. Для разделённого экрана на одном ПК используется SH2Coop V1.1. Подробности в <code>ПРОЧИТАЙТЕ.txt</code>.</p>
-        </details>
-        <details class="mods-checksums">
-          <summary>Совместимая сборка и SHA-256</summary>
-          <p>В комплекте UE4SS 3.0.1 d935b5b. SHA-256 файла <code>SHProto-Win64-Shipping.exe</code> у обоих игроков:</p>
-          <p><code>c21ae87cdd186ca22760ad7aa66973eaac2a4d9a4e437a3b42daaab08eb729bc</code></p>
-          <p>SHA-256 архива мода</p>
-          <p><code>2b874502d12f5baea146188bffe95663fcc8e0817e5f562a86ec22254f040f55</code></p>
-          <p><a class="mod-link" href="https://github.com/JughoDorf/beam-site/releases/tag/sh2-lan-v0.2.0-preview.2">Релиз на GitHub</a></p>
-        </details>
-      </article>
-    </section>
   </main>
   <footer class="container footer">
     <a class="brand" href="./"><img src="assets/beam.png" alt="" width="30" height="30"><span>Project Beam</span></a>

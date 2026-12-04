@@ -1,6 +1,6 @@
 .mods-catalog { padding-block: 38px 72px; }
 .mods-intro { margin-bottom: 26px; }
-.mods-intro h1, .mod-overview h2, .mods-other > h2 {
+.mods-intro h1, .mod-overview h2 {
   margin: 0 0 .45em;
   line-height: 1.2;
   letter-spacing: -.05em;
@@ -88,13 +88,13 @@
   font-size: .9rem;
 }
 
-.mod-overview { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; margin-block: 38px 60px; }
+.mod-overview { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; margin-top: 38px; }
 .mod-guide, .mod-spec { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-.mod-guide h2, .mods-other > h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
-.mod-guide ol, .mods-checksums ol { padding-left: 1.4em; }
-.mod-guide li + li, .mods-checksums li + li { margin-top: .7em; }
-.mod-guide li::marker, .mods-checksums li::marker { color: var(--accent-ink); font-weight: 650; }
-.mod-guide li, .mod-spec dd, .mods-checksums p, .mods-checksums li, .mods-release p { color: var(--muted); }
+.mod-guide h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.mod-guide ol { padding-left: 1.4em; }
+.mod-guide li + li { margin-top: .7em; }
+.mod-guide li::marker { color: var(--accent-ink); font-weight: 650; }
+.mod-guide li, .mod-spec dd, .mods-checksums p { color: var(--muted); }
 .mod-spec h3 { margin: 0; font-size: 1rem; }
 .mod-spec dl { margin: 10px 0 0; }
 .mod-spec dl > div { padding: .6em 0; }
@@ -103,13 +103,6 @@
 .mod-spec > p { margin-bottom: 0; }
 .mods-page .mod-link { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; }
 .mods-page code { font-family: var(--font-mono); overflow-wrap: anywhere; font-size: .87em; }
-.mods-other > h2 { margin-bottom: .85em; }
-.mods-page .mods-release { border-radius: 16px; }
-.mod-other-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.mod-other-header h3 { margin: 0; line-height: 1.3; font-size: clamp(1.15rem, 3vw, 1.5rem); }
-.mod-other-header p { margin-bottom: 0; }
-.mod-other-download { display: grid; justify-items: center; flex-shrink: 0; gap: 8px; }
-.mod-other-download span { color: var(--muted); font-size: .9rem; }
 .mods-page .mods-checksums { margin-top: 16px; }
 
 @media (max-width: 760px) {
@@ -117,10 +110,8 @@
   .mods-intro { margin-bottom: 24px; }
   .mod-feature-content { padding: 28px 22px; }
   .mod-feature::before { background: linear-gradient(90deg, #151110fb 0%, #171210e6 52%, #1712109c 100%); }
-  .mod-overview { grid-template-columns: 1fr; gap: 14px; margin-block: 24px 42px; }
+  .mod-overview { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
   .mod-guide, .mod-spec { padding: 20px; }
-  .mod-other-header { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .mod-other-download { justify-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mod-download, .mod-outline { transition: none; }

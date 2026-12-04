@@ -92,23 +92,16 @@ dns_installer = next(x for x in dns['files'] if x['name'].endswith('.exe'))
 assert dns_installer['name'] == 'BeamDNS-Setup-0.11.0-beta.1-win-x64.exe' and dns_installer['bytes'] == 5579264
 assert dns_installer['url'] in (root/'beamdns.html').read_text(encoding='utf-8')
 mods = json.loads((root/'mods-downloads.json').read_text(encoding='utf-8'))
-assert mods['status'] == 'prerelease' and mods['tag'] == 'sh2-lan-v' + mods['version']
+assert mods['product'] == 'Lies of P LAN Co-op' and mods['status'] == 'prerelease'
+assert mods['tag'] == 'lies-of-p-beta-7-overture' and mods['protocol'] == 93
 assert len(mods['files']) == 1
 mod_file = mods['files'][0]
-assert mod_file['name'] == 'SH2-LAN-' + mods['version'] + '.zip' and mod_file['bytes'] > 0
+assert mod_file['name'] == 'LiesOfP-LAN-Coop-Beta-7-Overture.zip' and mod_file['bytes'] > 0
 assert re.fullmatch(r'[a-f0-9]{64}', mod_file['sha256'])
 assert mod_file['url'] == 'https://github.com/JughoDorf/beam-site/releases/download/' + mods['tag'] + '/' + mod_file['name']
 assert mod_file['url'] in pages['mods.html'].links and mod_file['url'] not in known_downloads
 assert mod_file['sha256'] in (root/'mods.html').read_text(encoding='utf-8')
 known_downloads.add(mod_file['url'])
-for release in mods['additional_releases']:
-    assert release['status'] == 'prerelease' and release['files']
-    for item in release['files']:
-        assert item['bytes'] > 0 and re.fullmatch(r'[a-f0-9]{64}', item['sha256'])
-        assert item['url'] == 'https://github.com/JughoDorf/beam-site/releases/download/' + release['tag'] + '/' + item['name']
-        assert item['url'] in pages['mods.html'].links and item['url'] not in known_downloads
-        assert item['sha256'] in (root/'mods.html').read_text(encoding='utf-8')
-        known_downloads.add(item['url'])
 assert set(pages) == {'index.html', 'beam.html', 'beamdns.html', 'sources.html', 'mods.html'}
 assert all('mods.html' in page.links for page in pages.values())
 assert 'Project Beam — программы' in (root/'index.html').read_text(encoding='utf-8')
