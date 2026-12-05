@@ -36,39 +36,11 @@
       "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.2.3/BeamConnect-0.1.6-windows-x64.zip"
     },
     {
-      "name": "BeamAndroid-2.4.0-arm32.apk",
-      "bytes": 9411476,
-      "sha256": "108110787b6376d84a8f3dadcdb8747108f28cd0c09cc5a1fd79da65ad92b97a",
-      "tag": "v2.4.0",
-      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-arm32.apk"
-    },
-    {
-      "name": "BeamAndroid-2.4.0-arm64.apk",
-      "bytes": 10595216,
-      "sha256": "22c57ca7ea9598e83ff43dec45edcae44c8ef34842970270fe38d05be114e758",
-      "tag": "v2.4.0",
-      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-arm64.apk"
-    },
-    {
-      "name": "BeamAndroid-2.4.0-universal.apk",
-      "bytes": 34106719,
-      "sha256": "ba85689a73a4d5c4f2ff4a769713843934122600d453d07c45b8b39386ddea8a",
-      "tag": "v2.4.0",
-      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-universal.apk"
-    },
-    {
-      "name": "BeamAndroid-2.4.0-x86.apk",
-      "bytes": 10554244,
-      "sha256": "2d20d07fdefe338124c4975caf91f17a70d9c24f69c97e0f32d5a68fe71f6827",
-      "tag": "v2.4.0",
-      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-x86.apk"
-    },
-    {
-      "name": "BeamAndroid-2.4.0-x86_64.apk",
-      "bytes": 10685322,
-      "sha256": "ada33a240f6aa04c1cbc3e1400631e53f3147b5914c750acfe8a795bb7f85130",
-      "tag": "v2.4.0",
-      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-x86_64.apk"
+      "name": "BeamAndroid-2.5.0-universal.apk",
+      "bytes": 24793738,
+      "sha256": "ec18d915f8172419393cdda8c53df684f8c467178eef6c83a08d6d7f0eae965f",
+      "tag": "android-v2.5.0",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/android-v2.5.0/BeamAndroid-2.5.0-universal.apk"
     }
   ],
   "sources": [
@@ -80,6 +52,15 @@
       "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.0/Beam-Windows-2.5.0-source.tar.gz",
       "source_base_commit": "46d218fefec7e11ec44da44482c1efc4ef50cc15",
       "file_count": 5386
+    },
+    {
+      "name": "Beam-Android-2.5.0-source.tar.gz",
+      "bytes": 1331807,
+      "sha256": "e5ca54325a807043eee7d4176ef6c01b4c7d888d33a2d590e863da95f74604f5",
+      "source_base_commit": "46d218fefec7e11ec44da44482c1efc4ef50cc15",
+      "file_count": 445,
+      "tag": "android-v2.5.0",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/android-v2.5.0/Beam-Android-2.5.0-source.tar.gz"
     },
     {
       "name": "Beam-Windows-2.4.0-source.tar.gz",
@@ -927,22 +908,67 @@
     "client_version": "2.5.0",
     "server_version": "2.5.0",
     "server_tag": "v2.5.0",
-    "android_version": "2.4.0",
-    "android_tag": "v2.4.0",
+    "android_version": "2.5.0",
+    "android_tag": "android-v2.5.0",
     "module_version": "0.1.6",
     "module_tag": "v2.2.3",
     "sources": [
       "Beam-Windows-2.5.0-source.tar.gz",
-      "Beam-Android-2.4.0-source.tar.gz",
+      "Beam-Android-2.5.0-source.tar.gz",
       "BeamConnect-0.1.6-source.tar.gz"
     ],
     "source_base_commit": "46d218fefec7e11ec44da44482c1efc4ef50cc15",
-    "android_source_commit": "c0f15f9904752c2e9609fa9702b2d465c7876247",
     "module_source_commit": "87f3b5309e122e81c42ac1ebe47dfaf8e298b9e2",
     "ui_only": false,
-    "wan_video_tested": false
+    "wan_video_tested": false,
+    "android_date": "2026-12-05",
+    "android_version_code": 16,
+    "android_release_url": "https://github.com/JughoDorf/beam-site/releases/tag/android-v2.5.0",
+    "android_checksums_url": "https://github.com/JughoDorf/beam-site/releases/download/android-v2.5.0/SHA256SUMS.txt",
+    "android_min_sdk": 26,
+    "android_abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "android_source_base_commit": "46d218fefec7e11ec44da44482c1efc4ef50cc15"
   },
   "historical_files": [
+    {
+      "name": "BeamAndroid-2.4.0-arm32.apk",
+      "bytes": 9411476,
+      "sha256": "108110787b6376d84a8f3dadcdb8747108f28cd0c09cc5a1fd79da65ad92b97a",
+      "tag": "v2.4.0",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-arm32.apk"
+    },
+    {
+      "name": "BeamAndroid-2.4.0-arm64.apk",
+      "bytes": 10595216,
+      "sha256": "22c57ca7ea9598e83ff43dec45edcae44c8ef34842970270fe38d05be114e758",
+      "tag": "v2.4.0",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-arm64.apk"
+    },
+    {
+      "name": "BeamAndroid-2.4.0-universal.apk",
+      "bytes": 34106719,
+      "sha256": "ba85689a73a4d5c4f2ff4a769713843934122600d453d07c45b8b39386ddea8a",
+      "tag": "v2.4.0",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-universal.apk"
+    },
+    {
+      "name": "BeamAndroid-2.4.0-x86.apk",
+      "bytes": 10554244,
+      "sha256": "2d20d07fdefe338124c4975caf91f17a70d9c24f69c97e0f32d5a68fe71f6827",
+      "tag": "v2.4.0",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-x86.apk"
+    },
+    {
+      "name": "BeamAndroid-2.4.0-x86_64.apk",
+      "bytes": 10685322,
+      "sha256": "ada33a240f6aa04c1cbc3e1400631e53f3147b5914c750acfe8a795bb7f85130",
+      "tag": "v2.4.0",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/BeamAndroid-2.4.0-x86_64.apk"
+    },
     {
       "name": "BeamSetup-2.4.0.exe",
       "bytes": 50179677,

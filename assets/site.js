@@ -12,39 +12,6 @@ if (separateInstallers) {
   revealSeparateInstallers();
 }
 // Downloads work without JavaScript. Animation never gates a download or navigation.
-const variants = {
-  "universal": {
-    "size": 34106719,
-    "file": "BeamAndroid-2.4.0-universal.apk"
-  },
-  "arm64": {
-    "size": 10595216,
-    "file": "BeamAndroid-2.4.0-arm64.apk"
-  },
-  "arm32": {
-    "size": 9411476,
-    "file": "BeamAndroid-2.4.0-arm32.apk"
-  },
-  "x86_64": {
-    "size": 10685322,
-    "file": "BeamAndroid-2.4.0-x86_64.apk"
-  },
-  "x86": {
-    "size": 10554244,
-    "file": "BeamAndroid-2.4.0-x86.apk"
-  }
-};
-const picker = document.getElementById('android-variant');
-const androidLink = document.querySelector('[data-download="android"]');
-const androidSize = document.querySelector('[data-size="android"]');
-function updateVariant() {
-  const variant = variants[picker.value] || variants.universal;
-  androidLink.href = `https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/${variant.file}`;
-  androidSize.textContent = `${new Intl.NumberFormat('ru-RU', {minimumFractionDigits:2,maximumFractionDigits:2}).format(variant.size/1000000)} МБ`;
-  androidLink.setAttribute('aria-label', `Скачать Beam Android 2.4.0, ${picker.options[picker.selectedIndex].text}`);
-}
-if(picker && androidLink && androidSize) {picker.addEventListener('change',updateVariant);updateVariant();}
-
 // Glass header once the page is scrolled (a style, not motion: also with reduced motion).
 const header = document.querySelector('.header');
 if (header) {

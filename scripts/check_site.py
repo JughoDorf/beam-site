@@ -36,11 +36,13 @@ for filename, page in pages.items():
             assert url.fragment in pages[path.name].ids, (filename, link)
 
 metadata = json.loads((root/'downloads.json').read_text(encoding='utf-8'))
-assert len(metadata['files']) == 10
+assert len(metadata['files']) == 6
 assert 'release_preparation' not in metadata
 stable = metadata['stable']
 assert stable['version'] == '2.5.0' and stable['status'] == 'stable'
-assert stable['windows_version'] == '2.5.0' and stable['android_version'] == '2.4.0'
+assert stable['windows_version'] == '2.5.0' and stable['android_version'] == '2.5.0'
+assert stable['android_version_code'] == 16 and stable['android_min_sdk'] == 26
+assert stable['android_abis'] == ['arm64-v8a', 'armeabi-v7a', 'x86_64']
 assert stable['module_version'] == '0.1.6'
 assert stable['server_version'] == '2.5.0' and stable['client_version'] == '2.5.0' and stable['ui_only'] is False
 assert stable['brand'] == 'Project Beam' and stable['application'] == 'Beam'
@@ -52,14 +54,15 @@ assert len(stable_sources) == 3
 for item in stable_sources:
     module = item['name'].startswith('BeamConnect-')
     android = item['name'].startswith('Beam-Android-')
-    if module or android:
-        key = 'module_source_commit' if module else 'android_source_commit'
-        assert item['source_commit'] == stable[key]
+    if module:
+        assert item['source_commit'] == stable['module_source_commit']
+    elif android:
+        assert item['source_base_commit'] == stable['android_source_base_commit']
     else:
         assert item['source_base_commit'] == stable['source_base_commit']
     assert item['tag'] == (stable['module_tag'] if module else stable['android_tag'] if android else stable['tag'])
     assert item['file_count'] > 100
-assert set(x['name'] for x in stable_sources) == {'Beam-Windows-2.5.0-source.tar.gz','Beam-Android-2.4.0-source.tar.gz','BeamConnect-0.1.6-source.tar.gz'}
+assert set(x['name'] for x in stable_sources) == {'Beam-Windows-2.5.0-source.tar.gz','Beam-Android-2.5.0-source.tar.gz','BeamConnect-0.1.6-source.tar.gz'}
 preview = metadata['preview']
 assert preview['status'] == 'prerelease' and preview['wan_video_tested'] is False
 assert len(preview['files']) == 10 and len(preview['sources']) == 3
@@ -122,8 +125,14 @@ assert set(x['name'] for x in preview['sources']) == {
 assert set(x['name'] for x in metadata['files']) == {
     'BeamSetup-2.5.0.exe', 'BeamServerSetup-2.5.0.exe', 'BeamClientSetup-2.5.0.exe',
     'BeamConnectSetup-0.1.6.exe', 'BeamConnect-0.1.6-windows-x64.zip',
-    *('BeamAndroid-2.4.0-' + abi + '.apk' for abi in ['arm32','arm64','universal','x86','x86_64'])}
-assert 'JughoDorf/Beam/releases/' not in (root/'index.html').read_text(encoding='utf-8')
+    'BeamAndroid-2.5.0-universal.apk'}
+android_file = next(x for x in metadata["files"] if x["name"] == "BeamAndroid-2.5.0-universal.apk")
+assert android_file["tag"] == stable["android_tag"] == "android-v2.5.0"
+assert android_file["url"] in pages["beam.html"].links
+assert "android-variant" not in pages["beam.html"].ids
+assert stable["android_checksums_url"] in pages["beam.html"].links
+assert any(x["name"] == "BeamAndroid-2.4.0-universal.apk" for x in metadata["historical_files"])
+assert 'JughoDorf/Beam/releases/'  not in (root/'index.html').read_text(encoding='utf-8')
 catalog = (root/'easytier-nodes.txt').read_text(encoding='ascii')
 nodes = catalog.split()
 assert len(catalog.encode("ascii")) <= 65536 and 2 <= len(nodes) <= 256 and len(set(nodes)) == len(nodes)
