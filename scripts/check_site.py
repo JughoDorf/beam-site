@@ -96,10 +96,10 @@ assert dns_installer['name'] == 'BeamDNS-Setup-0.11.0-beta.1-win-x64.exe' and dn
 assert dns_installer['url'] in (root/'beamdns.html').read_text(encoding='utf-8')
 mods = json.loads((root/'mods-downloads.json').read_text(encoding='utf-8'))
 assert mods['product'] == 'Lies of P LAN Co-op' and mods['status'] == 'prerelease'
-assert mods['tag'] == 'lies-of-p-beta-7-overture' and mods['protocol'] == 93
+assert mods['tag'] == 'lies-of-p-v1.1.0' and mods['protocol'] == 140
 assert len(mods['files']) == 1
 mod_file = mods['files'][0]
-assert mod_file['name'] == 'LiesOfP-LAN-Coop-Beta-7-Overture.zip' and mod_file['bytes'] > 0
+assert mod_file['name'] == 'LiesOfP-LAN-Coop-Latest.zip' and mod_file['bytes'] > 0
 assert re.fullmatch(r'[a-f0-9]{64}', mod_file['sha256'])
 assert mod_file['url'] == 'https://github.com/JughoDorf/beam-site/releases/download/' + mods['tag'] + '/' + mod_file['name']
 assert mod_file['url'] in pages['mods.html'].links and mod_file['url'] not in known_downloads
