@@ -8,7 +8,10 @@ import re
 root = Path(__file__).resolve().parents[1]
 beam2pk_repo = 'https://github.com/JughoDorf/Beam2PK'
 beam2pk_install = beam2pk_repo + '/blob/main/docs/install.md'
-beam2pk_links = {beam2pk_repo, beam2pk_install, beam2pk_repo + '/releases',
+beam2pk_version = '0.20.2'
+beam2pk_sha = 'baac452f73e3593c989ea61c53ee758543a4bedee62dd88ccda874eb71ed1cc3'
+beam2pk_release = beam2pk_repo + '/releases/tag/v' + beam2pk_version
+beam2pk_links = {beam2pk_repo, beam2pk_install, beam2pk_install + '#update', beam2pk_release,
                  beam2pk_repo + '/blob/main/docs/wireguard.md'}
 class Page(HTMLParser):
     def __init__(self, text):
@@ -122,11 +125,16 @@ assert len(command) == 1 and 'SHA256_TO_FILL' not in quick
 assert re.fullmatch(
     re.escape("""(set -e; f=$(mktemp); trap 'rm -f "$f"' EXIT; curl -qfsSL --proto =https -o "$f" """ +
               beam2pk_repo + '/releases/download/') +
-    r'(?:preview-|v)\d+\.\d+\.\d+/install\.sh; echo "[0-9a-f]{64}' +
+    re.escape('v' + beam2pk_version + '/install.sh; echo "' + beam2pk_sha) +
     re.escape('  $f" | sha256sum -c -; /opt/bin/sh "$f" --quick)'), command[0]
 ), 'Unexpected Beam2PK command or missing SHA-256'
-for filename in ('index.html', 'sources.html', 'beam2pk.html'):
-    assert {beam2pk_repo, beam2pk_install}.issubset(pages[filename].links), filename
+assert re.fullmatch(r'[0-9a-f]{64}', beam2pk_sha)
+assert 'beam2pk.html#install' in pages['index.html'].links
+assert beam2pk_install + '#update' in pages['beam2pk.html'].links
+for filename in ('index.html', 'beam2pk.html'):
+    assert 'Версия ' + beam2pk_version + '</span>' in (root/filename).read_text(encoding='utf-8')
+for filename in ('sources.html', 'beam2pk.html'):
+    assert {beam2pk_repo, beam2pk_install, beam2pk_release}.issubset(pages[filename].links), filename
 assert 'Project Beam — программы' in (root/'index.html').read_text(encoding='utf-8')
 assert 'BeamSetup-2.5.3.exe' in (root/'beam.html').read_text(encoding='utf-8')
 for filename, page in pages.items():

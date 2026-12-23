@@ -3,7 +3,7 @@
 .bpk-hero{padding-block:clamp(42px,6vw,86px)}
 .bpk-id,.bpk-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .bpk-id b{font:600 19px var(--font-display)}
-.bpk-id span{background:var(--warn-soft);color:var(--warn-ink);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:650}
+.bpk-id span{background:var(--accent-soft);color:var(--accent-ink);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:650}
 .bpk-hero h1{font-size:clamp(38px,4.2vw,58px);letter-spacing:-.05em;line-height:1.13;margin:26px 0 20px}
 .bpk-lead{font-size:clamp(17px,1.5vw,20px);color:var(--text-2);max-width:48ch}
 .bpk-actions{gap:16px 24px;margin:28px 0 15px}
@@ -21,6 +21,7 @@
 .bpk-section p{color:var(--muted);margin:14px 0 0}
 .bpk-section .text-link{margin-top:16px}
 .bpk-install{align-items:start}
+.bpk-install p .text-link{display:inline;margin:0;font-size:inherit}
 .bpk-install code{font:500 .9em/1.6 var(--font-mono);color:var(--text-2)}
 .bpk-docs,.bpk-toolbar{display:flex;align-items:center;gap:0 24px;flex-wrap:wrap}
 .bpk-shell{padding:clamp(16px,2.4vw,28px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);font-size:15px}
