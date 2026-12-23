@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f5f8fd" media="(prefers-color-scheme:light)">
   <meta name="theme-color" content="#050a17" media="(prefers-color-scheme:dark)">
   <title>Beam2PK — VPN на домашнем роутере | Project Beam</title>
-  <meta name="description" content="Установите Beam2PK 0.20.2 на Keenetic с Entware одной командой по SSH. Выбирайте устройства, профили VLESS и маршруты в браузере.">
+  <meta name="description" content="Установите или обновите Beam2PK на Keenetic с Entware одной командой по SSH. Выбирайте устройства, профили VLESS и маршруты в браузере.">
   <meta property="og:title" content="Beam2PK — VPN на домашнем роутере">
   <meta property="og:description" content="Управляйте подпиской VLESS и устройствами домашней сети с телефона или компьютера.">
   <meta property="og:type" content="website">
@@ -35,11 +35,11 @@
 <main class="container bpk" id="main">
   <section class="bpk-hero">
     <div>
-      <div class="bpk-id"><img src="assets/beam2pk/mark.svg" width="48" height="48" alt=""><b>Beam2PK</b><span>Версия 0.20.2</span></div>
+      <div class="bpk-id"><img src="assets/beam2pk/mark.svg" width="48" height="48" alt=""><b>Beam2PK</b><span>Версия 0.20.3</span></div>
       <h1>VPN на вашем<br><span class="gradient-text">роутере</span></h1>
       <p class="bpk-lead">Добавьте свою подписку VLESS и выберите, какие устройства подключить к VPN. Управляйте сетью с телефона, даже когда компьютер выключен.</p>
       <div class="bpk-actions">
-        <a class="button primary" href="#install">Установить <span aria-hidden="true">↓</span></a>
+        <a class="button primary" href="#install">Установить или обновить <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="https://github.com/JughoDorf/Beam2PK">Код на GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <p class="bpk-meta">Keenetic с Entware · Xray или Mihomo · MIT</p>
@@ -54,7 +54,7 @@
   <section class="bpk-section" id="features">
     <span class="section-kicker">Возможности</span>
     <h2>Кому и когда нужен VPN</h2>
-    <p>В версии 0.20.2 время подключения обновляется каждую секунду в браузере. Панель расходует меньше памяти при загрузке списка профилей и автоматически убирает свои пустые временные правила после остановки VPN.</p>
+    <p>Время подключения обновляется каждую секунду в браузере. Панель расходует меньше памяти при загрузке списка профилей и автоматически убирает свои пустые временные правила после остановки VPN.</p>
     <div class="bpk-columns">
       <article><h3>Один телефон или весь дом</h3><p>Начните с одного устройства. После проверки добавьте остальные, включая технику, на которую нельзя поставить VPN-клиент.</p></article>
       <article><h3>Выбор маршрута</h3><p>Следуйте правилам подписки, отправляйте внешний трафик через VPN или включите «РФ напрямую». Доступные режимы зависят от профиля и ядра.</p></article>
@@ -64,15 +64,16 @@
   </section>
   <section class="bpk-section bpk-install" id="install">
     <div>
-      <span class="section-kicker">Beam2PK 0.20.2 · Установка через SSH</span>
-      <h2>Одна команда для роутера</h2>
-      <p>Сохраните настройки роутера и войдите в Entware по SSH как <code>root</code>. Выберите ядра и вставьте команду целиком. Она проверит SHA-256 установщика, определит архитектуру роутера и установит панель с выбранными ядрами.</p>
+      <span class="section-kicker">Beam2PK 0.20.3 · Entware · SSH</span>
+      <h2>Установка и обновление</h2>
+      <p>Войдите в Entware по SSH как <code>root</code>. Выберите ядра и вставьте команду целиком. Установщик определит архитектуру, проверит подпись последнего стабильного выпуска и установит панель.</p>
       <p>Нужны доступ к GitHub, <code>curl</code>, <code>sha256sum</code> и <code>mktemp</code>. Установку дополнительных пакетов Entware потребуется подтвердить.</p>
       <div class="bpk-docs">
         <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/install.md">Инструкция <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/tag/v0.20.2">Выпуск 0.20.2 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/tag/v0.20.3">Выпуск 0.20.3 <span aria-hidden="true">↗</span></a>
       </div>
-      <p><strong>Уже установили Beam2PK?</strong> Повторный запуск команды добавит недостающие ядра и сохранит текущую версию панели. Для перехода на 0.20.2 следуйте <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/install.md#update">инструкции по обновлению</a>.</p>
+      <p><strong>Для обновления</strong> выключите VPN, прокси и автопереподключение в Beam2PK. Повторите эту же команду. Перед заменой панели установщик создаст резервную копию. Подписки, пароль, настройки и установленные ядра сохранятся.</p>
+      <p>Если у вас команда из 0.20.2 или более ранней версии, скопируйте новую один раз. <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/install.md#update">Как проходит обновление</a></p>
     </div>
     <div class="bpk-shell">
       <div id="bpk-options" role="group" aria-label="Какие ядра установить" hidden>
@@ -83,12 +84,13 @@
       <p id="bpk-space" aria-live="polite">160 МиБ и место для резервной копии. Панель запустит нужное ядро по формату подписки.</p>
       <div class="bpk-terminal">
         <div class="bpk-toolbar">
-          <strong>Beam2PK 0.20.2</strong>
+          <strong>Установщик 0.20.3</strong>
           <button type="button" id="bpk-copy" hidden>Скопировать</button>
         </div>
-        <code id="bpk-command" dir="ltr" translate="no">(set -e; f=$(mktemp); trap 'rm -f "$f"' EXIT; curl -qfsSL --proto =https -o "$f" https://github.com/JughoDorf/Beam2PK/releases/download/v0.20.2/install.sh; echo "baac452f73e3593c989ea61c53ee758543a4bedee62dd88ccda874eb71ed1cc3  $f" | sha256sum -c -; /opt/bin/sh "$f" --quick)</code>
+        <code id="bpk-command" dir="ltr" translate="no">(set -e; f=$(mktemp); trap 'rm -f "$f"' EXIT; curl -qfsSL --proto =https -o "$f" https://github.com/JughoDorf/Beam2PK/releases/download/v0.20.3/install.sh; echo "f2131632e761545dbedde342f58567c4f33be8a5c635c507ef82ac4c3a347d6c  $f" | sha256sum -c -; /opt/bin/sh "$f" --quick)</code>
       </div>
       <p id="bpk-status" role="status"></p>
+      <p>Номер в команде относится к установщику. Версию панели он проверяет при каждом запуске.</p>
       <p>При первой установке задайте пароль. Откройте адрес из терминала, сверьте отпечаток сертификата и добавьте подписку в панели. VPN останется выключенным, пока вы его не запустите.</p>
     </div>
   </section>
