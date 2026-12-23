@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/* The shared brand navigation and two independent products. */
+/* Shared Project Beam navigation and product catalogue. */
 .product-bar{border-block:1px solid var(--line);background:var(--glass)}
 .product-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:56px;padding-block:8px;font-size:13px;font-weight:650}
 .product-nav a{padding:6px 14px;border-radius:9px;color:var(--muted);transition:color .2s,background .2s}
@@ -18,7 +18,8 @@
 .hub-app i{width:7px;height:7px;border-radius:50%;background:var(--good);margin-left:auto;flex-shrink:0}
 .hub-app-beam{transform:rotate(-4deg);margin-bottom:22px}
 .hub-app-dns{margin-left:45px;transform:rotate(3deg)}
-.hub-art-label{margin:23px 0 0 45px;font-size:11px;color:var(--muted);font-family:var(--font-mono)}
+.hub-app-router{transform:rotate(-2deg);margin:22px 0 0 8px}
+.project-home .hub-ring{top:50%;transform:translateY(-50%)}
 .product-section{padding-block:30px 74px}
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .product-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;border:1px solid var(--line-strong);border-radius:26px;background:var(--surface);padding:30px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease-out),box-shadow .3s}
@@ -37,6 +38,32 @@
 .product-actions .text-link{font-size:13px}
 .product-version-note{margin-top:17px;color:var(--muted);font-family:var(--font-mono);font-size:10.5px}
 .release-badge.beta{color:var(--warn-ink);background:var(--warn-soft);border:1px solid var(--warn-line)}
+.product-router{--accent:#4c7513;--accent-2:#577b16;--accent-3:#187345;--accent-ink:#476814;--on-accent:#fff;--glow:rgba(78,128,20,.16)}
+.product-router .release-badge{white-space:normal;text-align:center;line-height:1.35}
+@media(prefers-color-scheme:dark){.product-router{--accent:#b4dd58;--accent-2:#c3ef62;--accent-3:#87d690;--accent-ink:#c1e86f;--on-accent:#182606}}
+@media(min-width:1051px){
+ .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ .product-card{padding:26px}
+ .product-actions{gap:12px}
+ .product-actions .button{padding-inline:15px;font-size:13px}
+ .product-actions .text-link{font-size:12px}
+ .hub-art .hub-app{padding:16px 21px}
+ .hub-art .hub-app img{width:60px;height:60px}
+}
+@media(min-width:1051px) and (max-width:1120px){
+ .product-card{padding:22px}
+ .product-actions .button{padding-inline:13px;font-size:12px}
+ .product-actions{gap:9px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .product-router{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+ .product-router .product-card-top{grid-column:1/-1}
+ .product-router .product-category,.product-router h3,.product-router>p{grid-column:1}
+ .product-router>p{margin-bottom:0}
+ .product-router .product-points{grid-column:2;grid-row:2/4;margin-bottom:12px}
+ .product-router .product-actions{grid-column:2;grid-row:4}
+ .product-router .product-version-note{grid-column:2}
+}
 .project-about{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-block:46px 66px;border-top:1px solid var(--line)}
 .project-about h2{font-size:clamp(24px,3vw,32px);line-height:1.35;letter-spacing:-.04em;margin-top:0}
 .project-about p{color:var(--muted);font-size:15px;margin:0 0 18px;line-height:1.9}

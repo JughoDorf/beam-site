@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f8fd" media="(prefers-color-scheme:light)">
+  <meta name="theme-color" content="#050a17" media="(prefers-color-scheme:dark)">
+  <title>Beam2PK — VPN на домашнем роутере | Project Beam</title>
+  <meta name="description" content="Веб-панель для Keenetic с Entware. Подключайте устройства к VPN, управляйте подписками VLESS и настраивайте маршрутизацию. Открытый код и инструкция по установке.">
+  <meta property="og:title" content="Beam2PK — VPN на домашнем роутере">
+  <meta property="og:description" content="Управляйте подпиской VLESS и устройствами домашней сети с телефона или компьютера.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Project Beam">
+  <meta property="og:url" content="https://jughodorf.github.io/beam-site/beam2pk.html">
+  <meta property="og:image" content="https://jughodorf.github.io/beam-site/assets/beam2pk/panel.png">
+  <link rel="icon" type="image/svg+xml" href="assets/beam2pk/mark.svg">
+  <link rel="stylesheet" href="assets/site.css?v=20261029-stable240">
+  <link rel="stylesheet" href="assets/project.css?v=beam2pk-1">
+  <link rel="stylesheet" href="assets/beam2pk/product.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="./" aria-label="Project Beam — главная"><img src="assets/beam.png" alt="" width="38" height="38"><span>Project Beam</span></a>
+    <nav aria-label="Навигация страницы"><a class="nav-secondary" href="#features">Возможности</a><a class="nav-download" href="#install">Установка</a></nav>
+  </div>
+</header>
+<div class="product-bar"><nav class="container product-nav" aria-label="Разделы Project Beam">
+  <a href="./#products">Все программы</a><a href="beam.html">Beam</a><a href="beamdns.html">BeamDNS</a><a href="beam2pk.html" aria-current="page">Beam2PK</a><a href="mods.html">Моды для игр</a>
+</nav></div>
+<main class="container bpk" id="main">
+  <section class="bpk-hero">
+    <div>
+      <div class="bpk-id"><img src="assets/beam2pk/mark.svg" width="48" height="48" alt=""><b>Beam2PK</b><span>Предварительная версия</span></div>
+      <h1>VPN на вашем<br><span class="gradient-text">роутере</span></h1>
+      <p class="bpk-lead">Добавьте свою подписку VLESS и выберите, какие устройства подключить к VPN. Управляйте сетью с телефона, даже когда компьютер выключен.</p>
+      <div class="bpk-actions">
+        <a class="button primary" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/install.md">Как установить <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/JughoDorf/Beam2PK">Код на GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="bpk-meta">Keenetic с Entware · Xray или Mihomo · MIT</p>
+    </div>
+    <figure>
+      <a class="bpk-preview" href="assets/beam2pk/panel.png" aria-label="Открыть снимок панели в полном размере">
+        <img src="assets/beam2pk/panel.png" width="1280" height="840" alt="В панели включён VPN для всего дома, выбран режим «РФ напрямую» и показаны профили подписки.">
+      </a>
+      <figcaption>Домашняя панель с тестовыми данными</figcaption>
+    </figure>
+  </section>
+  <section class="bpk-section" id="features">
+    <span class="section-kicker">Возможности</span>
+    <h2>Кому и когда нужен VPN</h2>
+    <div class="bpk-columns">
+      <article><h3>Один телефон или весь дом</h3><p>Начните с одного устройства. После проверки добавьте остальные, включая технику, на которую нельзя поставить VPN-клиент.</p></article>
+      <article><h3>Выбор маршрута</h3><p>Следуйте правилам подписки, отправляйте внешний трафик через VPN или включите «РФ напрямую». Доступные режимы зависят от профиля и ядра.</p></article>
+      <article><h3>Второй роутер</h3><p>После настройки входа WireGuard скачайте файл для одного клиента. Если часть сайтов должна идти через местного провайдера, перенесите правила на второй роутер.</p>
+      <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/wireguard.md">Настроить WireGuard <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </section>
+  <section class="bpk-section bpk-install" id="install">
+    <div>
+      <span class="section-kicker">Установка</span>
+      <h2>Перед первым запуском</h2>
+      <p>Понадобятся Entware, SSH-доступ к роутеру и своя VPN-подписка. Проверьте архитектуру, свободную память и доступные компоненты KeeneticOS. Совместимость с конкретной моделью зависит от прошивки.</p>
+      <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases">Сборки на GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <ol>
+      <li><b>Сохраните настройки роутера</b><p>Убедитесь, что знаете, как восстановить доступ к интернету и войти в Entware по SSH.</p></li>
+      <li><b>Подберите комплект</b><p>В инструкции есть таблица для ARM64, ARMv7, MIPS и MIPSLE. Проверьте контрольные суммы файлов. Ядро Xray или Mihomo устанавливается отдельно.</p></li>
+      <li><b>Откройте панель в домашней сети</b><p>Задайте пароль, проверьте сертификат и добавьте подписку в локальной панели. Не передавайте ссылку на подписку сайту или в обсуждения на GitHub.</p></li>
+    </ol>
+  </section>
+  <aside class="bpk-warning"><b>Что произойдёт при обрыве VPN</b><p>При срабатывании защиты новые соединения могут выйти напрямую с IP-адреса провайдера. Учитывайте это, если прямой доступ для вас недопустим.</p></aside>
+</main>
+<footer class="container footer"><a class="brand" href="./"><img src="assets/beam.png" alt="" width="30" height="30"><span>Project Beam</span></a><span class="footer-description">Программы для ваших устройств.</span><div class="footer-links"><a href="./#products">Все программы</a><a href="sources.html#beam2pk">Лицензии и исходники</a></div></footer>
+</body>
+</html>

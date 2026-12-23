@@ -6,6 +6,10 @@ import json
 import re
 
 root = Path(__file__).resolve().parents[1]
+beam2pk_repo = 'https://github.com/JughoDorf/Beam2PK'
+beam2pk_install = beam2pk_repo + '/blob/main/docs/install.md'
+beam2pk_links = {beam2pk_repo, beam2pk_install, beam2pk_repo + '/releases',
+                 beam2pk_repo + '/blob/main/docs/wireguard.md'}
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(); self.ids = set(); self.links = []
@@ -24,6 +28,8 @@ for filename, page in pages.items():
         url = urlsplit(link)
         if url.scheme or url.netloc:
             if filename == 'mods.html' and link == 'https://www.nexusmods.com/liesofp/mods/554':
+                continue
+            if filename in {'index.html', 'sources.html', 'beam2pk.html'} and link in beam2pk_links:
                 continue
             assert url.scheme == 'https' and url.netloc == 'github.com', link
             assert url.path.startswith('/JughoDorf/beam-site'), 'Unexpected repository: ' + link
@@ -105,8 +111,13 @@ assert mod_file['url'] == 'https://github.com/JughoDorf/beam-site/releases/downl
 assert mod_file['url'] in pages['mods.html'].links and mod_file['url'] not in known_downloads
 assert mod_file['sha256'] in (root/'mods.html').read_text(encoding='utf-8')
 known_downloads.add(mod_file['url'])
-assert set(pages) == {'index.html', 'beam.html', 'beamdns.html', 'sources.html', 'mods.html'}
+assert set(pages) == {'index.html', 'beam.html', 'beamdns.html', 'beam2pk.html', 'sources.html', 'mods.html'}
 assert all('mods.html' in page.links for page in pages.values())
+assert all('beam2pk.html' in page.links for name, page in pages.items() if name != 'beam2pk.html')
+assert 'beam2pk' in pages['index.html'].ids and 'beam2pk' in pages['sources.html'].ids
+assert 'assets/beam2pk/mark.svg' in pages['index.html'].links
+for filename in ('index.html', 'sources.html', 'beam2pk.html'):
+    assert {beam2pk_repo, beam2pk_install}.issubset(pages[filename].links), filename
 assert 'Project Beam — программы' in (root/'index.html').read_text(encoding='utf-8')
 assert 'BeamSetup-2.5.2.exe' in (root/'beam.html').read_text(encoding='utf-8')
 for filename, page in pages.items():
@@ -144,4 +155,4 @@ for node in nodes:
     assert not re.fullmatch(r'[0-9.]+', address.hostname)
     assert 1 <= address.port <= 65535
 assert 'public.easytier.cn' not in nodes
-print('PASS: five pages, app and mod downloads, source links and SHA-256')
+print('PASS: six pages, Beam2PK links, app and mod downloads, source links and SHA-256')
