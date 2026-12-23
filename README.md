@@ -8,7 +8,10 @@
 
 На [странице Beam2PK](beam2pk.html) представлена предварительная версия
 веб-панели для совместимых роутеров Keenetic с Entware. Панель работает с
-Xray или Mihomo и поддерживает раздачу через WireGuard. Ядра устанавливаются отдельно.
+Xray или Mihomo и поддерживает раздачу через WireGuard. В разделе установки можно
+скопировать одну команду для панели и обоих ядер или выбрать одно ядро.
+При переходе на новый выпуск сверяйте всю строку в `bpk-command` с командой
+из GitHub Releases и отдельно проверяйте SHA-256 скачанного `install.sh`.
 
 [Исходники Beam2PK](https://github.com/JughoDorf/Beam2PK),
 [руководство](https://github.com/JughoDorf/Beam2PK/blob/main/docs/install.md)

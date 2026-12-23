@@ -116,6 +116,15 @@ assert all('mods.html' in page.links for page in pages.values())
 assert all('beam2pk.html' in page.links for name, page in pages.items() if name != 'beam2pk.html')
 assert 'beam2pk' in pages['index.html'].ids and 'beam2pk' in pages['sources.html'].ids
 assert 'assets/beam2pk/mark.svg' in pages['index.html'].links
+quick = (root/'beam2pk.html').read_text(encoding='utf-8')
+command = re.findall(r'<code id="bpk-command"[^>]*>([^<]+)</code>', quick)
+assert len(command) == 1 and 'SHA256_TO_FILL' not in quick
+assert re.fullmatch(
+    re.escape("""(set -e; f=$(mktemp); trap 'rm -f "$f"' EXIT; curl -qfsSL --proto =https -o "$f" """ +
+              beam2pk_repo + '/releases/download/') +
+    r'(?:preview-|v)\d+\.\d+\.\d+/install\.sh; echo "[0-9a-f]{64}' +
+    re.escape('  $f" | sha256sum -c -; /opt/bin/sh "$f" --quick)'), command[0]
+), 'Unexpected Beam2PK command or missing SHA-256'
 for filename in ('index.html', 'sources.html', 'beam2pk.html'):
     assert {beam2pk_repo, beam2pk_install}.issubset(pages[filename].links), filename
 assert 'Project Beam — программы' in (root/'index.html').read_text(encoding='utf-8')
