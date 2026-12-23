@@ -1,25 +1,25 @@
 {
   "files": [
     {
-      "name": "BeamSetup-2.5.2.exe",
-      "bytes": 49705016,
-      "sha256": "e60e0e54f49b3f27407ecd68a2bc7ab941e29dd4d791b155d0a79d34965f2b8b",
-      "tag": "v2.5.2",
-      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.2/BeamSetup-2.5.2.exe"
+      "name": "BeamSetup-2.5.3.exe",
+      "bytes": 49714395,
+      "sha256": "3b8a847301008cf798330b785ff1d909d39f830eba854587ec4bf9d706667b36",
+      "tag": "v2.5.3",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.3/BeamSetup-2.5.3.exe"
     },
     {
-      "name": "BeamServerSetup-2.5.2.exe",
-      "bytes": 23159432,
-      "sha256": "e2193308bc15068a5df85efe2d74e7a2a374938f756935d787fe19d2592c0358",
-      "tag": "v2.5.2",
-      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.2/BeamServerSetup-2.5.2.exe"
+      "name": "BeamServerSetup-2.5.3.exe",
+      "bytes": 23163973,
+      "sha256": "270f467e104762c4b0cd87f1865a32bfd35ad0663d1432f4b91d00061fcd7a62",
+      "tag": "v2.5.3",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.3/BeamServerSetup-2.5.3.exe"
     },
     {
-      "name": "BeamClientSetup-2.5.2.exe",
-      "bytes": 16616016,
-      "sha256": "fee96d8734ff15100c7d3534109981d6c88e59dc0e331baf630a1c4409e1fead",
-      "tag": "v2.5.2",
-      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.2/BeamClientSetup-2.5.2.exe"
+      "name": "BeamClientSetup-2.5.3.exe",
+      "bytes": 16620868,
+      "sha256": "6bd4dadef55d242525f98927fda3f67ad4a014bc6c4c91ce71e3bf4b1efe1011",
+      "tag": "v2.5.3",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.3/BeamClientSetup-2.5.3.exe"
     },
     {
       "name": "BeamConnectSetup-0.1.6.exe",
@@ -44,6 +44,15 @@
     }
   ],
   "sources": [
+    {
+      "name": "Beam-Windows-2.5.3-source.tar.gz",
+      "bytes": 177641556,
+      "sha256": "2f42ecbc78b1396f87aabb19d3128e23c7dce3c3bad2ebb23c1d88f39ee3b1a0",
+      "tag": "v2.5.3",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.3/Beam-Windows-2.5.3-source.tar.gz",
+      "file_count": 5428,
+      "source_base_commit": "46d218fefec7e11ec44da44482c1efc4ef50cc15"
+    },
     {
       "name": "Beam-Android-2.5.2-source.tar.gz",
       "bytes": 1377439,
@@ -922,25 +931,25 @@
     }
   ],
   "stable": {
-    "version": "2.5.2",
+    "version": "2.5.3",
     "brand": "Project Beam",
     "application": "Beam",
     "status": "stable",
-    "tag": "v2.5.2",
+    "tag": "v2.5.3",
     "date": "2026-12-23",
-    "release_url": "https://github.com/JughoDorf/beam-site/releases/tag/v2.5.2",
-    "checksums_url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.2/SHA256SUMS.txt",
-    "instructions_url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.2/INSTALL-BEAM-ru.md",
-    "windows_version": "2.5.2",
-    "client_version": "2.5.2",
-    "server_version": "2.5.2",
-    "server_tag": "v2.5.2",
+    "release_url": "https://github.com/JughoDorf/beam-site/releases/tag/v2.5.3",
+    "checksums_url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.3/SHA256SUMS.txt",
+    "instructions_url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.3/INSTALL-BEAM-ru.md",
+    "windows_version": "2.5.3",
+    "client_version": "2.5.3",
+    "server_version": "2.5.3",
+    "server_tag": "v2.5.3",
     "android_version": "2.5.2",
     "android_tag": "android-v2.5.2",
     "module_version": "0.1.6",
     "module_tag": "v2.2.3",
     "sources": [
-      "Beam-Windows-2.5.2-source.tar.gz",
+      "Beam-Windows-2.5.3-source.tar.gz",
       "Beam-Android-2.5.2-source.tar.gz",
       "BeamConnect-0.1.6-source.tar.gz"
     ],
@@ -961,6 +970,27 @@
     "android_source_base_commit": "46d218fefec7e11ec44da44482c1efc4ef50cc15"
   },
   "historical_files": [
+    {
+      "name": "BeamSetup-2.5.2.exe",
+      "bytes": 49705016,
+      "sha256": "e60e0e54f49b3f27407ecd68a2bc7ab941e29dd4d791b155d0a79d34965f2b8b",
+      "tag": "v2.5.2",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.2/BeamSetup-2.5.2.exe"
+    },
+    {
+      "name": "BeamServerSetup-2.5.2.exe",
+      "bytes": 23159432,
+      "sha256": "e2193308bc15068a5df85efe2d74e7a2a374938f756935d787fe19d2592c0358",
+      "tag": "v2.5.2",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.2/BeamServerSetup-2.5.2.exe"
+    },
+    {
+      "name": "BeamClientSetup-2.5.2.exe",
+      "bytes": 16616016,
+      "sha256": "fee96d8734ff15100c7d3534109981d6c88e59dc0e331baf630a1c4409e1fead",
+      "tag": "v2.5.2",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/v2.5.2/BeamClientSetup-2.5.2.exe"
+    },
     {
       "name": "BeamAndroid-2.5.0-universal.apk",
       "bytes": 24793738,
