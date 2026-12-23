@@ -46,8 +46,8 @@ assert len(metadata['files']) == 6
 assert 'release_preparation' not in metadata
 stable = metadata['stable']
 assert stable['version'] == '2.5.2' and stable['status'] == 'stable'
-assert stable['windows_version'] == '2.5.2' and stable['android_version'] == '2.5.0'
-assert stable['android_version_code'] == 16 and stable['android_min_sdk'] == 26
+assert stable['windows_version'] == '2.5.2' and stable['android_version'] == '2.5.2'
+assert stable['android_version_code'] == 17 and stable['android_min_sdk'] == 26
 assert stable['android_abis'] == ['arm64-v8a', 'armeabi-v7a', 'x86_64']
 assert stable['module_version'] == '0.1.6'
 assert stable['server_version'] == '2.5.2' and stable['client_version'] == '2.5.2' and stable['ui_only'] is False
@@ -68,7 +68,7 @@ for item in stable_sources:
         assert item['source_base_commit'] == stable['source_base_commit']
     assert item['tag'] == (stable['module_tag'] if module else stable['android_tag'] if android else stable['tag'])
     assert item['file_count'] > 100
-assert set(x['name'] for x in stable_sources) == {'Beam-Windows-2.5.2-source.tar.gz','Beam-Android-2.5.0-source.tar.gz','BeamConnect-0.1.6-source.tar.gz'}
+assert set(x['name'] for x in stable_sources) == {'Beam-Windows-2.5.2-source.tar.gz','Beam-Android-2.5.2-source.tar.gz','BeamConnect-0.1.6-source.tar.gz'}
 preview = metadata['preview']
 assert preview['status'] == 'prerelease' and preview['wan_video_tested'] is False
 assert len(preview['files']) == 10 and len(preview['sources']) == 3
@@ -136,10 +136,15 @@ assert set(x['name'] for x in preview['sources']) == {
 assert set(x['name'] for x in metadata['files']) == {
     'BeamSetup-2.5.2.exe', 'BeamServerSetup-2.5.2.exe', 'BeamClientSetup-2.5.2.exe',
     'BeamConnectSetup-0.1.6.exe', 'BeamConnect-0.1.6-windows-x64.zip',
-    'BeamAndroid-2.5.0-universal.apk'}
-android_file = next(x for x in metadata["files"] if x["name"] == "BeamAndroid-2.5.0-universal.apk")
-assert android_file["tag"] == stable["android_tag"] == "android-v2.5.0"
+    'BeamAndroid-2.5.2-universal.apk'}
+android_file = next(x for x in metadata["files"] if x["name"] == "BeamAndroid-2.5.2-universal.apk")
+assert android_file["tag"] == stable["android_tag"] == "android-v2.5.2"
 assert android_file["url"] in pages["beam.html"].links
+assert any(x["name"] == "BeamAndroid-2.5.0-universal.apk" for x in metadata["historical_files"])
+assert "android-reinstall" in pages["beam.html"].ids
+android_html = (root / "beam.html").read_text(encoding="utf-8").split('data-product="android"', 1)[1].split('</article>', 1)[0]
+assert 'aria-describedby="android-reinstall"' in android_html
+assert android_html.index("Для обновления нужна переустановка") < android_html.index(android_file["url"])
 assert "android-variant" not in pages["beam.html"].ids
 assert stable["android_checksums_url"] in pages["beam.html"].links
 assert any(x["name"] == "BeamAndroid-2.4.0-universal.apk" for x in metadata["historical_files"])
