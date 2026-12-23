@@ -8,8 +8,8 @@ import re
 root = Path(__file__).resolve().parents[1]
 beam2pk_repo = 'https://github.com/JughoDorf/Beam2PK'
 beam2pk_install = beam2pk_repo + '/blob/main/docs/install.md'
-beam2pk_version = '0.20.3'
-beam2pk_sha = 'f2131632e761545dbedde342f58567c4f33be8a5c635c507ef82ac4c3a347d6c'
+beam2pk_version = '0.20.4'
+beam2pk_sha = 'e732b8e21e95e667340071893b747fbcdbbefef527430b15dcedccaacf5cb96b'
 beam2pk_release = beam2pk_repo + '/releases/tag/v' + beam2pk_version
 beam2pk_links = {beam2pk_repo, beam2pk_install, beam2pk_install + '#update', beam2pk_release,
                  beam2pk_repo + '/blob/main/docs/wireguard.md'}
