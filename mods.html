@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Моды для игр | Project Beam</title>
-  <meta name="description" content="Lies of P LAN Co-op с поддержкой Overture. Загрузка, совместимость и инструкция по подключению.">
+  <meta name="description" content="Кооперативные моды для Lies of P, Outlast, Whistleblower и Outlast 2. Загрузки, совместимость и установка.">
   <link rel="icon" href="assets/beam.png">
   <link rel="stylesheet" href="assets/site.css?v=20261029-stable240">
   <link rel="stylesheet" href="assets/project.css?v=mods-010">
   <link rel="stylesheet" href="assets/mods.css?v=overture-2">
+  <link rel="stylesheet" href="assets/mods/outlast.css?v=010">
 </head>
 <body class="mods-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -33,6 +34,7 @@
       <p>Кооператив на двоих по LAN или через приватный VPN. У каждого игрока своя копия игры и свой экран.</p>
     </header>
 
+    <nav class="ol-jump" aria-label="Игры"><a href="#lies-of-p">Lies of P</a><a href="#outlast">Outlast + Whistleblower</a><a href="#outlast2">Outlast 2</a></nav>
     <article class="mod-feature" id="lies-of-p" aria-labelledby="lop-title">
       <img class="mod-feature-art" alt="" src="assets/mods/overture-clock.png" width="2116" height="743" fetchpriority="high">
       <div class="mod-feature-content">
@@ -75,6 +77,96 @@
       </aside>
     </section>
 
+
+    <section class="ol-release" id="outlast" aria-labelledby="outlast-title">
+      <article class="mod-feature">
+        <img class="mod-feature-art" alt="Напарник на дороге перед лечебницей" src="assets/mods/beam-outlast.jpg" loading="lazy">
+        <div class="mod-feature-content">
+          <p class="mod-version">0.1.0 · Бета · 2 игрока</p>
+          <h2 id="outlast-title">Outlast<span>LAN Co-op</span></h2>
+          <p>У ворот Маунт-Мэссив вас теперь двое. Начните с поездки к лечебнице или выберите старт в лаборатории Whistleblower.</p>
+          <div class="mod-actions">
+            <a class="mod-download" href="https://github.com/JughoDorf/beam-site/releases/download/outlast-coop-v0.1.0-beta/ProjectBeam-Outlast-LAN-Coop-0.1.0.zip" aria-label="Скачать Outlast LAN Co-op, ZIP, 3,3 МБ">Скачать · 3,3 МБ</a>
+            <a class="mod-outline" href="#outlast-guide">Как установить</a>
+          </div>
+          <ul class="mod-facts" aria-label="Совместимость">
+            <li>Windows x64</li><li>Steam 576074</li><li>Меню на русском</li>
+          </ul>
+        </div>
+      </article>
+      <div class="mod-overview" id="outlast-guide">
+        <div class="mod-guide">
+          <h2>Как запустить Outlast + Whistleblower</h2>
+          <ol>
+            <li>Закройте игру на обоих ПК. Сохраните копии профилей и папки <code>OutlastCoop</code>, если она уже есть.</li>
+            <li>Скопируйте <code>dinput8.dll</code> из архива этой игры в её папку <code>Binaries\Win64</code> рядом с <code>OLGame.exe</code>. Если там есть такая DLL, сначала выясните, какому моду она принадлежит.</li>
+            <li>Запустите игру через Steam. Нажмите <strong>Home</strong> в главном меню. Хост создаёт лобби, гость выбирает «Найти игру» или вводит IP. Начать можно с точки «Ворота лечебницы».</li>
+          </ol>
+          <p>Для лаборатории выберите Whistleblower на обоих ПК. Основная кампания и дополнение сохраняют свои точки отдельно.</p>
+        </div>
+        <aside class="mod-spec" aria-labelledby="outlast-facts">
+          <h3 id="outlast-facts">Перед подключением</h3>
+          <dl>
+            <div><dt>Сеть</dt><dd>LAN, Radmin VPN или Tailscale. UDP 27015 и 27016.</dd></div>
+            <div><dt>Голос</dt><dd>Удерживайте V, чтобы говорить.</dd></div>
+            <div><dt>Проверено на одном ПК</dt><dd>Проверены ворота лечебницы и стартовая лаборатория DLC. В этих сохранениях ещё не было собранных предметов.</dd></div>
+          </dl>
+          <details class="mods-checksums"><summary>SHA-256 архива</summary><p><code>241b1a59c745b318fda6efbde01431efb373651b0772791d94c1accdca8557a1</code></p></details>
+          <p><a class="mod-link" href="https://github.com/JughoDorf/beam-site/releases/download/outlast-coop-v0.1.0-beta/ProjectBeam-Outlast-Coop-0.1.0-Source.zip">Исходники обеих игр</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="ol-release" id="outlast2" aria-labelledby="outlast2-title">
+      <article class="mod-feature">
+        <img class="mod-feature-art" alt="Напарник в режиме ночного видения" src="assets/mods/beam-outlast2.jpg" loading="lazy">
+        <div class="mod-feature-content">
+          <p class="mod-version">0.1.0 · Бета · 2 игрока</p>
+          <h2 id="outlast2-title">Outlast 2<span>LAN Co-op</span></h2>
+          <p>Ищите дорогу через деревню вдвоём. В темноте следите за меткой напарника и подсказывайте ему путь по голосовой связи.</p>
+          <div class="mod-actions">
+            <a class="mod-download" href="https://github.com/JughoDorf/beam-site/releases/download/outlast-coop-v0.1.0-beta/ProjectBeam-Outlast2-LAN-Coop-0.1.0.zip" aria-label="Скачать Outlast 2 LAN Co-op, ZIP, 2,5 МБ">Скачать · 2,5 МБ</a>
+            <a class="mod-outline" href="#outlast2-guide">Как установить</a>
+          </div>
+          <ul class="mod-facts" aria-label="Совместимость">
+            <li>Windows x64</li><li>Steam 2601375</li><li>Меню на русском</li>
+          </ul>
+        </div>
+      </article>
+      <div class="mod-overview" id="outlast2-guide">
+        <div class="mod-guide">
+          <h2>Как запустить Outlast 2</h2>
+          <ol>
+            <li>Закройте игру на обоих ПК. Сохраните копии профилей и папки <code>OutlastCoop</code>, если она уже есть.</li>
+            <li>Скопируйте <code>dinput8.dll</code> из архива этой игры в её папку <code>Binaries\Win64</code> рядом с <code>Outlast2.exe</code>. Если там есть такая DLL, сначала выясните, какому моду она принадлежит.</li>
+            <li>Запустите игру через Steam. Нажмите <strong>Home</strong> в главном меню. Хост создаёт лобби, гость выбирает «Найти игру» или вводит IP. Начать можно с точки «Вход в деревню».</li>
+          </ol>
+          <p>Во вступлении оба игрока проходят школьный коридор и пробуждение самостоятельно. После перезапуска сохраняйте роли, чтобы получить свои запасы бинтов и батареек.</p>
+        </div>
+        <aside class="mod-spec" aria-labelledby="outlast2-facts">
+          <h3 id="outlast2-facts">Перед подключением</h3>
+          <dl>
+            <div><dt>Сеть</dt><dd>LAN, Radmin VPN или Tailscale. UDP 27015 и 27016.</dd></div>
+            <div><dt>Голос</dt><dd>Удерживайте T, чтобы говорить.</dd></div>
+            <div><dt>Проверено на одном ПК</dt><dd>Проверен вход в деревню. Журнал хоста совпал до и после перезапуска. Восстановление всех предметов во всех главах ещё проверяется.</dd></div>
+          </dl>
+          <details class="mods-checksums"><summary>SHA-256 архива</summary><p><code>c472f0e2fcb3132237b30445c79039e0dbdb75a4249e6f921262fc9f5c7cfa6a</code></p></details>
+          <p><a class="mod-link" href="https://github.com/JughoDorf/beam-site/releases/download/outlast-coop-v0.1.0-beta/ProjectBeam-Outlast-Coop-0.1.0-Source.zip">Исходники обеих игр</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="mod-guide ol-shared" aria-labelledby="outlast-more">
+      <h2 id="outlast-more">Обе части Outlast</h2>
+      <p>Ранняя бета. Подключение двух компьютеров, голос через VPN и непрерывное прохождение кампаний ещё проверяются. Используйте доверенную сеть.</p>
+      <details>
+        <summary>Продолжение, обрыв связи и удаление</summary>
+        <p>После чекпоинта дождитесь окончания загрузки у обоих. В следующий раз тот же хост выбирает «Продолжить» слева от «Новой игры». Новое прохождение заменит совместную точку выбранной кампании. При потере связи оставьте игру открытой до 90 секунд.</p>
+        <p>Чтобы убрать мод, закройте игру и удалите только установленную вами DLL. Папку <code>OutlastCoop</code> с настройками и журналом хоста сохраните.</p>
+      </details>
+      <p>JughoDorf · Project Beam. Использованы код и графика <a class="mod-link" href="https://www.nexusmods.com/outlast/mods/149">OLCoop 1.0.5 от OkayDude1337</a>. Проект не связан с Red Barrels. При создании кода, интерфейса, текстур и описаний применялся генеративный ИИ. На снимках показана игра во время тестов.</p>
+      <p><a class="mod-link" href="https://github.com/JughoDorf/beam-site/releases/tag/outlast-coop-v0.1.0-beta">Выпуск и контрольные суммы на GitHub</a> · <a class="mod-link" href="sources.html#outlast-coop">Лицензии</a></p>
+    </section>
   </main>
   <footer class="container footer">
     <a class="brand" href="./"><img src="assets/beam.png" alt="" width="30" height="30"><span>Project Beam</span></a>
