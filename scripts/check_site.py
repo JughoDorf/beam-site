@@ -13,6 +13,15 @@ beam2pk_sha = 'f549ef38af067e2cfe9e96424dd0d7be72685e723787edb957c8c996d369c246'
 beam2pk_release = beam2pk_repo + '/releases/tag/v' + beam2pk_version
 beam2pk_links = {beam2pk_repo, beam2pk_install, beam2pk_install + '#update', beam2pk_release,
                  beam2pk_repo + '/blob/main/docs/wireguard.md'}
+mods = json.loads((root/'mods-downloads.json').read_text(encoding='utf-8'))
+outlast_credit = 'https://www.nexusmods.com/outlast/mods/149'
+mod_links = {
+    outlast_credit,
+    'https://www.nexusmods.com/liesofp/mods/554',
+    'https://www.virustotal.com/gui/file/' + mods['files'][0]['sha256'],
+    'https://github.com/JughoDorf/lies-of-p-lan-coop/tree/ba4bb07687cd663a66e1313721c8727d523e47bd',
+}
+
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(); self.ids = set(); self.links = []
@@ -30,7 +39,9 @@ for filename, page in pages.items():
     for link in page.links:
         url = urlsplit(link)
         if url.scheme or url.netloc:
-            if filename == 'mods.html' and link == 'https://www.nexusmods.com/liesofp/mods/554':
+            if filename == 'sources.html' and link == outlast_credit:
+                continue
+            if filename == 'mods.html' and link in mod_links:
                 continue
             if filename in {'index.html', 'sources.html', 'beam2pk.html'} and link in beam2pk_links:
                 continue
@@ -103,17 +114,28 @@ known_downloads.update(item['url'] for item in dns['files'])
 dns_installer = next(x for x in dns['files'] if x['name'].endswith('.exe'))
 assert dns_installer['name'] == 'BeamDNS-Setup-0.11.0-beta.1-win-x64.exe' and dns_installer['bytes'] == 5579264
 assert dns_installer['url'] in (root/'beamdns.html').read_text(encoding='utf-8')
-mods = json.loads((root/'mods-downloads.json').read_text(encoding='utf-8'))
 assert mods['product'] == 'Lies of P LAN Co-op' and mods['status'] == 'prerelease'
-assert mods['tag'] == 'lies-of-p-v1.1.0' and mods['protocol'] == 140
+assert mods['version'] == '1.1.3-beta'
+assert mods['tag'] == 'lies-of-p-v' + mods['version'] and mods['protocol'] == 140
 assert len(mods['files']) == 1
 mod_file = mods['files'][0]
-assert mod_file['name'] == 'LiesOfP-LAN-Coop-Latest.zip' and mod_file['bytes'] > 0
+assert mod_file['name'] == 'LiesOfP-LAN-Coop-Latest.zip' and mod_file['bytes'] == 59101006
 assert re.fullmatch(r'[a-f0-9]{64}', mod_file['sha256'])
 assert mod_file['url'] == 'https://github.com/JughoDorf/beam-site/releases/download/' + mods['tag'] + '/' + mod_file['name']
 assert mod_file['url'] in pages['mods.html'].links and mod_file['url'] not in known_downloads
-assert mod_file['sha256'] in (root/'mods.html').read_text(encoding='utf-8')
+assert mod_links.issubset(pages['mods.html'].links)
+mods_page = (root/'mods.html').read_text(encoding='utf-8')
+assert f"<code>{mod_file['sha256']}</code>" in mods_page
+assert f"Скачать {mods['version']} · ZIP" in mods_page
 known_downloads.add(mod_file['url'])
+outlast_base = 'https://github.com/JughoDorf/beam-site/releases/download/outlast-coop-v0.1.0-beta/'
+outlast_files = {outlast_base + name for name in (
+    'ProjectBeam-Outlast-LAN-Coop-0.1.0.zip',
+    'ProjectBeam-Outlast2-LAN-Coop-0.1.0.zip',
+    'ProjectBeam-Outlast-Coop-0.1.0-Source.zip',
+)}
+assert outlast_files.issubset(pages['mods.html'].links)
+known_downloads.update(outlast_files)
 assert set(pages) == {'index.html', 'beam.html', 'beamdns.html', 'beam2pk.html', 'sources.html', 'mods.html'}
 assert all('mods.html' in page.links for page in pages.values())
 assert all('beam2pk.html' in page.links for name, page in pages.items() if name != 'beam2pk.html')

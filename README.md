@@ -30,7 +30,7 @@ Xray или Mihomo и поддерживает раздачу через WireGua
 и другие разделы Beam на `beam.html` с сохранением якоря. Без JavaScript на
 главной доступны ссылки на страницу и установщик Beam.
 
-`mods.html` — каталог кооперативных модов. Архив 1.1.0 — Overture
+`mods.html` — каталог кооперативных модов. Архив 1.1.3-beta — Overture
 для Lies of P LAN Co-op и его SHA-256 указаны в `mods-downloads.json`.
 
 BeamDNS 0.11.0-beta.1 опубликован отдельным prerelease `beamdns-v0.11.0-beta.1` (прежние бета-версии остаются в Releases).
