@@ -300,7 +300,8 @@ details[open]::details-content{block-size:auto}
 .preview-notice a{color:inherit}
 .preview-section .compatibility{height:auto;min-height:39px}
 .android-card .card-description{min-height:0;margin-bottom:12px}
-.android-reinstall{margin:0 0 16px;padding:12px 14px;color:var(--warn-ink);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:12px;font-size:13.5px;line-height:1.55;scroll-margin-top:110px}
+.android-reinstall{margin:0 0 16px;padding:12px 14px;color:var(--text);background:var(--accent-soft);border:1px solid var(--line-strong);border-radius:12px;font-size:13.5px;line-height:1.55;scroll-margin-top:110px}
+.android-reinstall a{color:var(--accent-ink);text-decoration:underline}
 .android-reinstall strong{display:block;margin-bottom:4px;font-weight:700}
 .main-download-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .main-installer{padding:32px 30px 26px}

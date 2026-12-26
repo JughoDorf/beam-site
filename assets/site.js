@@ -1,15 +1,14 @@
 'use strict';
-// A direct link to separate components opens the native details section.
-const separateInstallers = document.getElementById('separate-installers');
-function revealSeparateInstallers() {
-  if (separateInstallers && location.hash === '#separate-installers') separateInstallers.open = true;
-}
-if (separateInstallers) {
-  for (const link of document.querySelectorAll('a[href="#separate-installers"]')) {
-    link.addEventListener('click', () => { separateInstallers.open = true; });
+// Reveal the linked instructions even on a repeated click on the same fragment.
+for (const id of ['separate-installers', 'client-update', 'android-upgrade']) {
+  const section = document.getElementById(id);
+  if (!section) continue;
+  const reveal = () => { if (location.hash === '#' + id) section.open = true; };
+  for (const link of document.querySelectorAll('a[href="#' + id + '"]')) {
+    link.addEventListener('click', () => { section.open = true; });
   }
-  window.addEventListener('hashchange', revealSeparateInstallers);
-  revealSeparateInstallers();
+  window.addEventListener('hashchange', reveal);
+  reveal();
 }
 // Downloads work without JavaScript. Animation never gates a download or navigation.
 // Glass header once the page is scrolled (a style, not motion: also with reduced motion).
