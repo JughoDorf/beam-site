@@ -12,15 +12,44 @@
   --ol-key: #216346;
   border-color: #365848;
 }
-.ol-release .mod-feature-art {
-  width: 58%;
-  object-position: center 42%;
+.ol-release .mod-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: center;
 }
-.ol-release .mod-feature::before {
-  background: linear-gradient(90deg, var(--ol-panel) 0%, var(--ol-panel) 43%, transparent 74%);
+.ol-release .mod-feature::before { display: none; }
+.ol-release .mod-feature-content {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: none;
+  padding: clamp(24px, 2.8vw, 36px);
 }
-.ol-release .mod-feature-content { width: 57%; padding: clamp(24px, 3.5vw, 44px); }
-.ol-release .mod-feature h2 { font-size: clamp(3rem, 6vw, 4.8rem); color: #fffaf0; }
+.ol-release .ol-frame {
+  position: relative;
+  grid-area: 1 / 2;
+  display: block;
+  margin: 14px 14px 14px 0;
+  background: #070808;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.ol-frame img { display: block; width: 100%; height: auto; }
+.ol-frame:focus-visible { outline: 2px solid var(--ol-ink); outline-offset: 3px; }
+.ol-frame svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 65%);
+  color: #fff;
+}
+.ol-frame:hover svg, .ol-frame:focus-visible svg { background: var(--ol-key); }
+.ol-release .mod-feature h2 { font-size: clamp(2.9rem, 5vw, 4.4rem); color: #fffaf0; }
 .ol-release .mod-version, .ol-release .mod-facts { color: var(--ol-ink); }
 .ol-release .mod-feature-content > p:not(.mod-version) { color: #f0eee7; }
 .ol-release .mod-download { background: var(--ol-key); border-color: var(--ol-ink); color: #fff; }
@@ -38,9 +67,9 @@
 .ol-jump a { text-decoration: underline; text-underline-offset: .2em; }
 #lies-of-p { scroll-margin-top: 88px; }
 @media (max-width: 860px) {
-  .ol-release .mod-feature-content { width: 100%; max-width: none; padding: 22px; }
-  .ol-release .mod-feature-art { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 16/8; }
-  .ol-release .mod-feature::before { display: none; }
+  .ol-release .mod-feature { display: flex; flex-direction: column; align-items: stretch; }
+  .ol-release .ol-frame { margin: 0; border-radius: 0; }
+  .ol-release .mod-feature-content { padding: 24px; }
   .ol-release .mod-feature-content > p:not(.mod-version) { max-width: 60ch; margin-block: 16px; }
   .ol-release .mod-overview { grid-template-columns: 1fr; }
 }
