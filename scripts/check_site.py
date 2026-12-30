@@ -128,15 +128,29 @@ mods_page = (root/'mods.html').read_text(encoding='utf-8')
 assert f"<code>{mod_file['sha256']}</code>" in mods_page
 assert f"Скачать {mods['version']} · ZIP" in mods_page
 known_downloads.add(mod_file['url'])
-outlast_base = 'https://github.com/JughoDorf/beam-site/releases/download/outlast-coop-v0.1.0-beta/'
+outlast_base = 'https://github.com/JughoDorf/beam-site/releases/download/outlast-coop-v0.1.1-beta/'
 outlast_files = {outlast_base + name for name in (
-    'ProjectBeam-Outlast-LAN-Coop-0.1.0.zip',
-    'ProjectBeam-Outlast2-LAN-Coop-0.1.0.zip',
-    'ProjectBeam-Outlast-Coop-0.1.0-Source.zip',
+    'ProjectBeam-Outlast-LAN-Coop-0.1.1.zip',
+    'ProjectBeam-Outlast2-LAN-Coop-0.1.1.zip',
+    'ProjectBeam-Outlast-Coop-0.1.1-Source.zip',
 )}
 assert outlast_files.issubset(pages['mods.html'].links)
 known_downloads.update(outlast_files)
-assert set(pages) == {'index.html', 'beam.html', 'beamdns.html', 'beam2pk.html', 'sources.html', 'mods.html'}
+light = json.loads((root / 'beamlight-downloads.json').read_text(encoding='utf-8'))
+assert light['application'] == 'Beamlight' and re.fullmatch(r'beamlight-[0-9a-f]{8}', light['tag'])
+light_files = {item['name']: item for item in light['files']}
+assert set(light_files) == {'Beamlight.exe', 'Beamlight.zip', 'ThirdParty.txt', 'SHA256SUMS.txt'}
+assert light['tag'] == 'beamlight-' + light_files['Beamlight.exe']['sha256'][:8]
+for name, item in light_files.items():
+    assert item['url'] == 'https://github.com/JughoDorf/beam-site/releases/download/' + light['tag'] + '/' + name
+    assert re.fullmatch('[0-9a-f]{64}', item['sha256']) and item['bytes'] > 0
+    assert item['url'] not in known_downloads
+    assert item['url'] in pages['sources.html' if name == 'ThirdParty.txt' else 'beamlight.html'].links
+    known_downloads.add(item['url'])
+assert light_files['Beamlight.zip']['url'] in pages['index.html'].links
+assert all('beamlight.html' in page.links for page in pages.values())
+assert 'beamlight' in pages['index.html'].ids and 'beamlight' in pages['sources.html'].ids
+assert set(pages) == {'index.html', 'beamlight.html', 'beam.html', 'beamdns.html', 'beam2pk.html', 'sources.html', 'mods.html'}
 assert all('mods.html' in page.links for page in pages.values())
 assert all('beam2pk.html' in page.links for name, page in pages.items() if name != 'beam2pk.html')
 assert 'beam2pk' in pages['index.html'].ids and 'beam2pk' in pages['sources.html'].ids
@@ -207,4 +221,4 @@ for node in nodes:
     assert not re.fullmatch(r'[0-9.]+', address.hostname)
     assert 1 <= address.port <= 65535
 assert 'public.easytier.cn' not in nodes
-print('PASS: six pages, Beam2PK links, app and mod downloads, source links and SHA-256')
+print('PASS: seven pages, Beamlight files, Beam2PK links, app and mod downloads, source links and SHA-256')

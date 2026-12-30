@@ -1,0 +1,30 @@
+{
+  "application": "Beamlight",
+  "tag": "beamlight-2445fb59",
+  "files": [
+    {
+      "name": "Beamlight.zip",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/beamlight-2445fb59/Beamlight.zip",
+      "bytes": 9269496,
+      "sha256": "92a3c4b0ebd27332bb9bdc424885e5bc6348aba09052395e42509ce1f4f5acfc"
+    },
+    {
+      "name": "Beamlight.exe",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/beamlight-2445fb59/Beamlight.exe",
+      "bytes": 22560768,
+      "sha256": "2445fb591e1f098ce9370dcba432cf927343c34d53791892968c7669fcc20605"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/beamlight-2445fb59/SHA256SUMS.txt",
+      "bytes": 162,
+      "sha256": "83a2dada22e6bb156bacdd24a4fe5e16c2b5aa9a93f09687b099aafc2dbc8bd8"
+    },
+    {
+      "name": "ThirdParty.txt",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/beamlight-2445fb59/ThirdParty.txt",
+      "bytes": 873231,
+      "sha256": "0921cf2f4e6e6eb8dc408007f3d02f16304c39878d4f2b24c9ea8c4afeda988d"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Beamlight — удалённый доступ без установки | Project Beam</title>
+  <meta name="description" content="Подключайтесь к своему ПК по девятизначному ID. Beamlight работает без установки и прав администратора. Общий буфер обмена, светлая и тёмная темы.">
+  <meta property="og:title" content="Beamlight — удалённый доступ без установки">
+  <meta property="og:description" content="Одна программа для двух компьютеров. Подключение по ID с подтверждением или паролем.">
+  <meta property="og:url" content="https://jughodorf.github.io/beam-site/beamlight.html">
+  <meta property="og:image" content="https://jughodorf.github.io/beam-site/assets/beamlight/dark.png">
+  <link rel="icon" href="assets/beamlight/icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=20261029-stable240">
+  <link rel="stylesheet" href="assets/project.css?v=beamlight-1">
+  <link rel="stylesheet" href="assets/beamlight/detail.css?v=1">
+  <script defer src="assets/site.js?v=20261029-stable240"></script>
+</head>
+<body class="beamlight-page">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="header"><div class="container nav">
+  <a class="brand" href="./" aria-label="Project Beam — главная"><img src="assets/beam.png" alt="" width="38" height="38"><span>Project Beam</span></a>
+  <nav aria-label="На странице"><a class="nav-secondary" href="#start">Как подключиться</a><a class="nav-download" href="#files">Скачать</a></nav>
+</div></header>
+<div class="product-bar"><nav class="container product-nav" aria-label="Разделы Project Beam">
+  <a href="./#products">Все программы</a><a href="beam.html">Beam</a><a href="beamlight.html" aria-current="page">Beamlight</a><a href="beamdns.html">BeamDNS</a><a href="beam2pk.html">Beam2PK</a><a href="mods.html">Моды для игр</a>
+</nav></div>
+<main id="main">
+  <section class="container bl-hero">
+    <div>
+      <div class="bl-name"><img src="assets/beamlight/icon.png" width="54" height="54" alt="">Beamlight</div>
+      <h1>Удалённый доступ<br><span class="gradient-text">без установки</span></h1>
+      <p class="hub-lead">Откройте Beamlight на двух компьютерах и введите девятизначный ID. Можно работать с файлами и приложениями своего ПК через интернет без прав администратора.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/JughoDorf/beam-site/releases/download/beamlight-2445fb59/Beamlight.zip">Скачать Beamlight <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#start">Как подключиться <span aria-hidden="true">↘</span></a>
+      </div>
+      <p class="bl-meta">Windows x64 · ZIP, 9,27 МБ · Внутри EXE и инструкция</p>
+    </div>
+    <div class="bl-demo">
+      <fieldset>
+        <legend class="visually-hidden">Предпросмотр темы Beamlight</legend>
+        <div class="bl-screens">
+          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/beamlight/dark.png"><img src="assets/beamlight/light.png" width="883" height="824" alt="Главное окно Beamlight. Вверху поля ID и пароля, ниже номер этого компьютера."></picture>
+          <img class="bl-light" src="assets/beamlight/light.png" width="883" height="824" alt="Светлая тема Beamlight">
+          <img class="bl-dark" src="assets/beamlight/dark.png" width="883" height="824" alt="Тёмная тема Beamlight">
+        </div>
+        <div class="bl-switch">
+          <label><input type="radio" name="theme" value="system" checked><span>Как в системе</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Светлая</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Тёмная</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+  <section class="container bl-steps" id="start">
+    <div class="section-heading"><div><span class="section-kicker">Первый запуск</span><h2>Как подключиться</h2></div>
+      <p>Одна и та же программа принимает соединения и управляет другим ПК. Создавать аккаунт и настраивать собственный сервер не нужно.</p>
+    </div>
+    <ol>
+      <li><h3>Откройте доступ</h3><p>Распакуйте архив на обоих ПК. Запустите <strong>Beamlight.exe</strong> на удалённом ПК после входа в систему. Дождитесь надписи «Доступ открыт».</p></li>
+      <li><h3>Введите ID</h3><p>На втором ПК укажите номер из блока «Этот компьютер» на удалённом ПК и нажмите «Подключиться». Если настроен пароль Beamlight, введите его вместе с ID.</p></li>
+      <li><h3>Подтвердите вход</h3><p>Без пароля подтвердите запрос на удалённом ПК и выберите просмотр или управление. Кнопка «Стоп» завершает сеанс и закрывает доступ.</p></li>
+    </ol>
+  </section>
+  <section class="container bl-details" aria-label="Возможности и ограничения">
+    <div>
+      <h2>Во время работы</h2>
+      <p>Программа передаёт изменившиеся области текста и переключается на видео при сложном движении. Нажмите F11 для полноэкранного режима.</p>
+      <p>В режиме управления можно копировать текст, изображения, файлы и папки в обе стороны через Ctrl+C и Ctrl+V. Буфер обмена можно отключить на панели сеанса.</p>
+      <p>По умолчанию оформление меняется вместе с системным. В меню «Тема» можно закрепить светлый или тёмный вариант.</p>
+    </div>
+    <div>
+      <h2>Условия подключения</h2>
+      <p>Для работы нужен открытый сеанс пользователя. Экран входа и защищённые окна с повышенными правами недоступны.</p>
+      <p>Для доступа к своему ПК без подтверждения задайте отдельный пароль в разделе «Безопасность». Сохраняйте его только на личном устройстве.</p>
+      <p>При сбое Beamlight пробует резервный маршрут. Если прямая связь невозможна, понадобится доступный ретранслятор. <a href="assets/beamlight/guide.txt">Подробнее о поиске ПК и передаче данных</a></p>
+    </div>
+  </section>
+  <section class="container bl-files" id="files">
+    <div>
+      <h2>Скачать Beamlight</h2>
+      <p>На обоих компьютерах используйте одну сборку. Перед заменой файла закройте программу через меню в трее. Прежние ID и настройки сохранятся в профиле пользователя.</p>
+      <p>У приложения пока нет цифровой подписи. Контрольные суммы SHA-256 опубликованы вместе с файлами.</p>
+    </div>
+    <div class="bl-links">
+      <a class="button primary" href="https://github.com/JughoDorf/beam-site/releases/download/beamlight-2445fb59/Beamlight.zip">Скачать ZIP · 9,27 МБ <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="https://github.com/JughoDorf/beam-site/releases/download/beamlight-2445fb59/Beamlight.exe">Только Beamlight.exe · 22,56 МБ <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="https://github.com/JughoDorf/beam-site/releases/download/beamlight-2445fb59/SHA256SUMS.txt">Контрольные суммы SHA-256</a>
+      <a class="text-link" href="assets/beamlight/guide.txt">Инструкция на русском</a>
+    </div>
+  </section>
+</main>
+<footer class="container footer"><a class="brand" href="./"><img src="assets/beam.png" alt="" width="30" height="30"><span>Project Beam</span></a>
+  <div class="footer-links"><a href="./#products">Все программы</a><a href="sources.html#beamlight">Лицензии</a><a href="https://github.com/JughoDorf/beam-site/releases/tag/beamlight-2445fb59">Выпуск на GitHub</a></div>
+</footer></body></html>

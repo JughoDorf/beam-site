@@ -2,7 +2,13 @@
 
 [Project Beam](https://jughodorf.github.io/beam-site/) — статический сайт
 на GitHub Pages без npm, трекеров и клиентских ключей. На главной странице
-собраны Beam, BeamDNS и Beam2PK. У программ отдельные каналы выпуска.
+собраны Beam, Beamlight, BeamDNS и Beam2PK. У программ отдельные каналы выпуска.
+
+## Beamlight
+
+[Страница Beamlight](beamlight.html) предлагает портативную сборку. Ссылки, размеры и контрольные суммы файлов находятся в отдельном каталоге `beamlight-downloads.json`.
+Обновляйте его вместе с инструкцией в `assets/beamlight/guide.txt` и ссылками в HTML. Для снимков используйте только тестовый профиль с отключённым доступом.
+Публикуйте выпуск Beamlight с отдельным тегом и `--latest=false`, чтобы сохранить основной канал Beam.
 
 ## Beam2PK
 
