@@ -1,0 +1,31 @@
+{
+  "application": "Beam ANR Manager",
+  "version": "1.5.0",
+  "tag": "anr-manager-v1.5.0",
+  "files": [
+    {
+      "name": "Beam-ANR-Manager-1.5.exe",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/anr-manager-v1.5.0/Beam-ANR-Manager-1.5.exe",
+      "bytes": 10287104,
+      "sha256": "8eb105d73eb9ebb9ce57bb99a9e54fdbcf5fc0aba85705e7b2ed03d89f02c548"
+    },
+    {
+      "name": "Beam-ANR-Manager-1.5-portable.zip",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/anr-manager-v1.5.0/Beam-ANR-Manager-1.5-portable.zip",
+      "bytes": 4893933,
+      "sha256": "f1a52000ff35450440f928e1313c13618323667b49b099a16a1fdb93f4865fba"
+    },
+    {
+      "name": "ThirdParty.txt",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/anr-manager-v1.5.0/ThirdParty.txt",
+      "bytes": 427459,
+      "sha256": "c37114b33d36216db6922f0a86cc8bc696342d4184b277e605de5776f4a4fa6b"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "url": "https://github.com/JughoDorf/beam-site/releases/download/anr-manager-v1.5.0/SHA256SUMS.txt",
+      "bytes": 272,
+      "sha256": "c4f41fe05ba518aaa398d986900c31ca4b97e8f5913ce6bc1d95e36e676f9c36"
+    }
+  ]
+}

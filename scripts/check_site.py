@@ -39,6 +39,8 @@ for filename, page in pages.items():
     for link in page.links:
         url = urlsplit(link)
         if url.scheme or url.netloc:
+            if filename == 'anr.html' and link == 'https://github.com/apex-compute/ANR/releases':
+                continue
             if filename == 'sources.html' and link == outlast_credit:
                 continue
             if filename == 'mods.html' and link in mod_links:
@@ -150,7 +152,27 @@ for name, item in light_files.items():
 assert light_files['Beamlight.zip']['url'] in pages['index.html'].links
 assert all('beamlight.html' in page.links for page in pages.values())
 assert 'beamlight' in pages['index.html'].ids and 'beamlight' in pages['sources.html'].ids
-assert set(pages) == {'index.html', 'beamlight.html', 'beam.html', 'beamdns.html', 'beam2pk.html', 'sources.html', 'mods.html'}
+anr = json.loads((root / 'anr-downloads.json').read_text(encoding='utf-8'))
+assert anr['application'] == 'Beam ANR Manager'
+assert anr['tag'] == 'anr-manager-v' + anr['version']
+assert re.fullmatch(r'\d+\.\d+\.\d+', anr['version'])
+anr_version = anr['version'].removesuffix('.0')
+anr_exe = f'Beam-ANR-Manager-{anr_version}.exe'
+anr_zip = f'Beam-ANR-Manager-{anr_version}-portable.zip'
+anr_files = {item['name']: item for item in anr['files']}
+assert len(anr['files']) == 4 and set(anr_files) == {anr_exe, anr_zip, 'SHA256SUMS.txt', 'ThirdParty.txt'}
+for name, item in anr_files.items():
+    assert item['url'] == 'https://github.com/JughoDorf/beam-site/releases/download/' + anr['tag'] + '/' + name
+    assert re.fullmatch(r'[0-9a-f]{64}', item['sha256']) and item['bytes'] > 0
+    assert item['url'] in pages['anr.html'].links and item['url'] not in known_downloads
+    if name.endswith('.txt'):
+        assert item['url'] in pages['sources.html'].links
+    known_downloads.add(item['url'])
+assert anr_files[anr_exe]['url'] in pages['index.html'].links
+assert anr_files[anr_exe]['sha256'] in (root/'anr.html').read_text(encoding='utf-8')
+assert all('anr.html' in page.links for page in pages.values())
+assert all('anr' in pages[name].ids for name in ('index.html','sources.html'))
+assert set(pages) == {'index.html', 'anr.html', 'beamlight.html', 'beam.html', 'beamdns.html', 'beam2pk.html', 'sources.html', 'mods.html'}
 assert all('mods.html' in page.links for page in pages.values())
 assert all('beam2pk.html' in page.links for name, page in pages.items() if name != 'beam2pk.html')
 assert 'beam2pk' in pages['index.html'].ids and 'beam2pk' in pages['sources.html'].ids
@@ -222,4 +244,4 @@ for node in nodes:
     assert not re.fullmatch(r'[0-9.]+', address.hostname)
     assert 1 <= address.port <= 65535
 assert 'public.easytier.cn' not in nodes
-print('PASS: seven pages, Beamlight files, Beam2PK links, app and mod downloads, source links and SHA-256')
+print('PASS: eight pages, ANR Manager and Beamlight files, Beam2PK links, app and mod downloads, source links and SHA-256')

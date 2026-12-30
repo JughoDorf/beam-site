@@ -2,7 +2,15 @@
 
 [Project Beam](https://jughodorf.github.io/beam-site/) — статический сайт
 на GitHub Pages без npm, трекеров и клиентских ключей. На главной странице
-собраны Beam, Beamlight, BeamDNS и Beam2PK. У программ отдельные каналы выпуска.
+собраны Beam, Beamlight, BeamDNS, Beam2PK и Beam ANR Manager. У программ отдельные каналы выпуска.
+
+## Beam ANR Manager
+
+[Страница менеджера](anr.html) и карточка на главной ведут на отдельный выпуск
+`anr-manager-v1.5.0` с флагом `--latest=false`. Ссылки, размеры и SHA-256 указаны
+в `anr-downloads.json`. Для новой версии обновите каталог, карточку, страницу
+программы и ссылки на лицензии в `sources.html`. Снимок библиотеки в
+`assets/anr/preview.png` содержит только тестовые игры. Пакеты ANR в выпуск не входят.
 
 ## Beamlight
 
