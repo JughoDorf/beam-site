@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#f5f8fd" media="(prefers-color-scheme:light)">
   <meta name="theme-color" content="#050a17" media="(prefers-color-scheme:dark)">
   <title>Beam2PK — VPN на домашнем роутере | Project Beam</title>
-  <meta name="description" content="Установите или обновите Beam2PK на Keenetic с Entware одной командой по SSH. Выбирайте устройства, профили VLESS и маршруты в браузере.">
+  <meta name="description" content="Установите или обновите Beam2PK на совместимых Keenetic и Netcraze с Entware одной командой по SSH. Выбирайте устройства, профили VLESS и маршруты в браузере.">
   <meta property="og:title" content="Beam2PK — VPN на домашнем роутере">
   <meta property="og:description" content="Управляйте подпиской VLESS и устройствами домашней сети с телефона или компьютера.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Project Beam">
   <meta property="og:url" content="https://jughodorf.github.io/beam-site/beam2pk.html">
-  <meta property="og:image" content="https://jughodorf.github.io/beam-site/assets/beam2pk/panel.png">
+  <meta property="og:image" content="https://jughodorf.github.io/beam-site/assets/beam2pk/panel.png?v=0210">
   <link rel="icon" type="image/svg+xml" href="assets/beam2pk/mark.svg">
   <link rel="stylesheet" href="assets/site.css?v=20261029-stable240">
   <link rel="stylesheet" href="assets/project.css?v=beamlight-1">
@@ -35,45 +35,47 @@
 <main class="container bpk" id="main">
   <section class="bpk-hero">
     <div>
-      <div class="bpk-id"><img src="assets/beam2pk/mark.svg" width="48" height="48" alt=""><b>Beam2PK</b><span>Версия 0.20.5</span></div>
+      <div class="bpk-id"><img src="assets/beam2pk/mark.svg" width="48" height="48" alt=""><b>Beam2PK</b><span>Версия 0.21.0</span></div>
       <h1>VPN на вашем<br><span class="gradient-text">роутере</span></h1>
-      <p class="bpk-lead">Добавьте свою подписку VLESS и выберите, какие устройства подключить к VPN. Управляйте сетью с телефона, даже когда компьютер выключен.</p>
+      <p class="bpk-lead">Выберите сервер из подписки и отметьте сервисы, которым нужен VPN. Подключите один телефон или весь дом. После настройки компьютер можно выключить.</p>
       <div class="bpk-actions">
         <a class="button primary" href="#install">Установить или обновить <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="https://github.com/JughoDorf/Beam2PK">Код на GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="bpk-meta">Keenetic с Entware · Xray или Mihomo · MIT</p>
+      <p class="bpk-meta">Keenetic и Netcraze · Entware · Xray или Mihomo · MIT</p>
     </div>
     <figure>
-      <a class="bpk-preview" href="assets/beam2pk/panel.png" aria-label="Открыть снимок панели в полном размере">
-        <img src="assets/beam2pk/panel.png" width="1280" height="840" alt="В панели включён VPN для всего дома, выбран режим «РФ напрямую» и показаны профили подписки.">
+      <a class="bpk-preview" href="assets/beam2pk/panel.png?v=0210" aria-label="Открыть снимок панели в полном размере">
+        <img src="assets/beam2pk/panel.png?v=0210" width="1280" height="850" alt="Панель Beam2PK с выбором сервисов в режиме «Умный VPN».">
       </a>
-      <figcaption>Домашняя панель с тестовыми данными</figcaption>
+      <figcaption>Пример с тестовыми данными · <a class="text-link" href="assets/beam2pk/mobile.png">На телефоне</a> · <a class="text-link" href="assets/beam2pk/sharing.png">Раздача</a></figcaption>
     </figure>
   </section>
   <section class="bpk-section" id="features">
     <span class="section-kicker">Возможности</span>
-    <h2>Кому и когда нужен VPN</h2>
-    <p>При подключении в режиме TUN или TProxy отметьте «Восстановить VPN после перезагрузки». Если VPN работал до выключения роутера, панель проверит связь и вернёт прежний профиль, устройства и маршрутизацию. Для повторных попыток при обрыве включите «Автопереподключение».</p>
+    <h2>Что отправить через VPN</h2>
+    <p>Подключите подписку VLESS и выберите сервер. Панель подберёт совместимое ядро и режим перехвата. В дополнительных настройках можно выбрать Xray или Mihomo, TUN или TProxy вручную.</p>
     <div class="bpk-columns">
-      <article><h3>Один телефон или весь дом</h3><p>Начните с одного устройства. После проверки добавьте остальные, включая технику, на которую нельзя поставить VPN-клиент.</p></article>
-      <article><h3>Выбор маршрута</h3><p>Следуйте правилам подписки, отправляйте внешний трафик через VPN или включите «РФ напрямую». Доступные режимы зависят от профиля и ядра.</p></article>
-      <article><h3>Второй роутер</h3><p>После настройки входа WireGuard скачайте файл для одного клиента. Если часть сайтов должна идти через местного провайдера, перенесите правила на второй роутер.</p>
-      <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/wireguard.md">Настроить WireGuard <span aria-hidden="true">↗</span></a></article>
+      <article><h3>Умный VPN</h3><p>Выберите из 25 сервисов, например YouTube, ChatGPT или Discord. Можно добавить свои домены и сети IPv4. Остальной трафик пойдёт напрямую.</p></article>
+      <article><h3>По подписке</h3><p>Используйте правила маршрутизации и DNS провайдера из поддерживаемого полного профиля Xray. Для простого списка серверов выберите другой режим.</p></article>
+      <article><h3>РФ и Steam напрямую</h3><p>Российские ресурсы, которые удалось распознать, и домены Steam открываются через вашего провайдера. Остальной перехваченный трафик идёт через VPN.</p></article>
     </div>
+    <p>При переадресации на другой домен маршрут определяется заново. Общий IP нескольких сайтов или скрытое имя могут помешать распознаванию сервиса.</p>
+    <div class="bpk-docs"><a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/smart-vpn.md">Как работают маршруты ↗</a></div>
   </section>
   <section class="bpk-section bpk-install" id="install">
     <div>
-      <span class="section-kicker">Beam2PK 0.20.5 · Entware · SSH</span>
+      <span class="section-kicker">Beam2PK 0.21.0 · Entware · SSH</span>
       <h2>Установка и обновление</h2>
+      <p>Для домашнего VPN нужны Entware, основной мост <code>br0</code>, IPv4 и поддержка перехвата в прошивке. При несовместимой конфигурации IPv6 панель заблокирует запуск. Начните с одного устройства.</p>
       <p>Войдите в Entware по SSH как <code>root</code>. Выберите ядра и вставьте команду целиком. Установщик определит архитектуру, проверит подпись последнего стабильного выпуска и установит панель.</p>
       <p>Нужны доступ к GitHub, <code>curl</code>, <code>sha256sum</code> и <code>mktemp</code>. Установку дополнительных пакетов Entware потребуется подтвердить.</p>
       <div class="bpk-docs">
         <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/install.md">Инструкция <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/tag/v0.20.5">Выпуск 0.20.5 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/tag/v0.21.0">Выпуск 0.21.0 <span aria-hidden="true">↗</span></a>
       </div>
-      <p><strong>Для обновления</strong> выключите VPN, прокси и автопереподключение в Beam2PK. Повторите эту же команду. Перед заменой панели установщик создаст резервную копию. Подписки, пароль, настройки и установленные ядра сохранятся.</p>
-      <p>Если у вас команда из 0.20.2 или более ранней версии, скопируйте новую один раз. <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/install.md#update">Как проходит обновление</a></p>
+      <p><strong>Для обновления</strong> остановите VPN в панели и отмените ожидающее переподключение. Раздача WireGuard может кратко прерваться. Повторите эту же команду. Перед заменой панели установщик создаст резервную копию. Подписки, пароль, настройки и установленные ядра сохранятся.</p>
+      <p>Если раньше был выбран «Полный VPN», перед подключением через форму выберите один из трёх маршрутов. <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/install.md#update">Как проходит обновление</a></p>
     </div>
     <div class="bpk-shell">
       <div id="bpk-options" role="group" aria-label="Какие ядра установить" hidden>
@@ -84,17 +86,34 @@
       <p id="bpk-space" aria-live="polite">160 МиБ и место для резервной копии. Панель запустит нужное ядро по формату подписки.</p>
       <div class="bpk-terminal">
         <div class="bpk-toolbar">
-          <strong>Установщик 0.20.5</strong>
+          <strong>Установщик 0.21.0</strong>
           <button type="button" id="bpk-copy" hidden>Скопировать</button>
         </div>
-        <code id="bpk-command" dir="ltr" translate="no">(set -e; f=$(mktemp); trap 'rm -f "$f"' EXIT; curl -qfsSL --proto =https -o "$f" https://github.com/JughoDorf/Beam2PK/releases/download/v0.20.5/install.sh; echo "f549ef38af067e2cfe9e96424dd0d7be72685e723787edb957c8c996d369c246  $f" | sha256sum -c -; /opt/bin/sh "$f" --quick)</code>
+        <code id="bpk-command" dir="ltr" translate="no">(set -e; f=$(mktemp); trap 'rm -f "$f"' EXIT; curl -qfsSL --proto =https -o "$f" https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/install.sh; echo "a2c9701a9fc3a148b17f83fbcfa6489071cde4eaeecaf89886a5bcc026be710a  $f" | sha256sum -c -; /opt/bin/sh "$f" --quick)</code>
       </div>
       <p id="bpk-status" role="status"></p>
       <p>Номер в команде относится к установщику. Версию панели он проверяет при каждом запуске.</p>
       <p>При первой установке задайте пароль. Откройте адрес из терминала, сверьте отпечаток сертификата и добавьте подписку в панели. VPN останется выключенным, пока вы его не запустите.</p>
     </div>
   </section>
-  <aside class="bpk-warning"><b>Что произойдёт при обрыве VPN</b><p>При срабатывании защиты новые соединения могут выйти напрямую с IP-адреса провайдера. Ручная остановка отменяет повторы и автозапуск. После перезапуска одной панели включите VPN вручную.</p></aside>
+  <aside class="bpk-warning"><b>Если VPN прервётся</b><p>При срабатывании защиты новые соединения могут выйти напрямую с IP-адреса провайдера. Автопереподключение возвращает тот же сервер. Если сервер исчез из подписки, выберите другой вручную.</p></aside>
+  <section class="bpk-section" id="sharing">
+    <span class="section-kicker">WireGuard</span>
+    <h2>VPN для второго роутера</h2>
+    <p>После настройки входа WireGuard скачайте конфигурацию для второго роутера. Для полной раздачи внешний IPv4 пойдёт через первый роутер по его правилам. При прямом выходе сайты увидят адрес провайдера первого роутера.</p>
+    <p>Для умной раздачи импортируйте правила и на втором роутере. Оставьте его местный интернет основным. Одного файла WireGuard с маршрутом по умолчанию для выбора сайтов недостаточно.</p>
+    <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/docs/wireguard.md">Настроить WireGuard ↗</a>
+  </section>
+  <section class="bpk-section" id="downloads">
+    <span class="section-kicker">Beam2PK 0.21.0</span>
+    <h2>Архивы для ручной установки</h2>
+    <p>Для установки одной командой скачивать архив отдельно не нужно. Если устанавливаете вручную, сверьте архитектуру с инструкцией и проверьте подпись списка SHA-256.</p>
+    <div class="bpk-docs"><a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/beam2pk-linux-arm64.tar.gz">ARM64</a>
+      <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/beam2pk-linux-arm.tar.gz">ARMv7</a>
+      <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/beam2pk-linux-mipsle.tar.gz">MIPSLE</a>
+      <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/beam2pk-linux-mips.tar.gz">MIPS</a></div>
+    <div class="bpk-docs"><a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/checksums.txt">Суммы SHA-256</a> <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/checksums.sig">Подпись Ed25519</a> <a class="text-link" href="https://github.com/JughoDorf/Beam2PK/blob/main/signing/README.md">Как проверить подпись ↗</a></div>
+  </section>
 </main>
 <footer class="container footer"><a class="brand" href="./"><img src="assets/beam.png" alt="" width="30" height="30"><span>Project Beam</span></a><span class="footer-description">Программы для ваших устройств.</span><div class="footer-links"><a href="./#products">Все программы</a><a href="sources.html#beam2pk">Лицензии и исходники</a></div></footer>
 </body>

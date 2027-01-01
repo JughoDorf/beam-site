@@ -8,11 +8,16 @@ import re
 root = Path(__file__).resolve().parents[1]
 beam2pk_repo = 'https://github.com/JughoDorf/Beam2PK'
 beam2pk_install = beam2pk_repo + '/blob/main/docs/install.md'
-beam2pk_version = '0.20.5'
-beam2pk_sha = 'f549ef38af067e2cfe9e96424dd0d7be72685e723787edb957c8c996d369c246'
+beam2pk_version = '0.21.0'
+beam2pk_sha = 'a2c9701a9fc3a148b17f83fbcfa6489071cde4eaeecaf89886a5bcc026be710a'
 beam2pk_release = beam2pk_repo + '/releases/tag/v' + beam2pk_version
 beam2pk_links = {beam2pk_repo, beam2pk_install, beam2pk_install + '#update', beam2pk_release,
-                 beam2pk_repo + '/blob/main/docs/wireguard.md'}
+                 beam2pk_repo + '/blob/main/docs/wireguard.md', beam2pk_repo + '/blob/main/docs/smart-vpn.md',
+                 beam2pk_repo + '/blob/main/signing/README.md'}
+beam2pk_files = {'beam2pk-linux-' + arch + '.tar.gz' for arch in ('arm64', 'arm', 'mipsle', 'mips')}
+beam2pk_files.update({'checksums.txt', 'checksums.sig'})
+beam2pk_downloads = {beam2pk_repo + '/releases/download/v' + beam2pk_version + '/' + name for name in beam2pk_files}
+beam2pk_links.update(beam2pk_downloads)
 mods = json.loads((root/'mods-downloads.json').read_text(encoding='utf-8'))
 outlast_credit = 'https://www.nexusmods.com/outlast/mods/149'
 mod_links = {
@@ -103,6 +108,18 @@ known_downloads.update(item['url'] for item in metadata['sources'] if 'url' in i
 known_downloads.update('https://github.com/JughoDorf/beam-site/releases/download/' + item['tag'] + '/SHA256SUMS.txt' for item in current)
 known_downloads.update([preview['instructions_url'], stable['instructions_url'], stable['checksums_url'],
     'https://github.com/JughoDorf/beam-site/releases/download/v2.4.0/INSTALL-BEAM-ru.md'])
+panel = json.loads((root/'beam2pk-downloads.json').read_text(encoding='utf-8'))
+assert panel['version'] == beam2pk_version and panel['release'] == beam2pk_release
+assert len(panel['files']) == len(beam2pk_files) + 1
+assert {item['name'] for item in panel['files']} == beam2pk_files | {'install.sh'}
+for item in panel['files']:
+    assert item['url'] == beam2pk_repo + '/releases/download/v' + beam2pk_version + '/' + item['name']
+    assert re.fullmatch(r'[0-9a-f]{64}', item['sha256']) and item['size'] > 0
+    if item['name'] == 'install.sh':
+        assert item['sha256'] == beam2pk_sha
+    else:
+        assert item['url'] in beam2pk_downloads and item['url'] not in known_downloads
+        known_downloads.add(item['url'])
 dns = json.loads((root/'beamdns-downloads.json').read_text(encoding='utf-8'))
 assert dns['product'] == 'BeamDNS' and dns['brand'] == 'Project Beam'
 assert dns['status'] == 'beta' and dns['version'] == '0.11.0-beta.1'
@@ -187,6 +204,8 @@ assert re.fullmatch(
     re.escape('  $f" | sha256sum -c -; /opt/bin/sh "$f" --quick)'), command[0]
 ), 'Unexpected Beam2PK command or missing SHA-256'
 assert re.fullmatch(r'[0-9a-f]{64}', beam2pk_sha)
+assert beam2pk_downloads.issubset(pages['beam2pk.html'].links)
+assert {'assets/beam2pk/mobile.png', 'assets/beam2pk/sharing.png'}.issubset(pages['beam2pk.html'].links)
 assert 'beam2pk.html#install' in pages['index.html'].links
 assert beam2pk_install + '#update' in pages['beam2pk.html'].links
 for filename in ('index.html', 'beam2pk.html'):

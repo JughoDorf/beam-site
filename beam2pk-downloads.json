@@ -1,0 +1,48 @@
+{
+  "version": "0.21.0",
+  "release": "https://github.com/JughoDorf/Beam2PK/releases/tag/v0.21.0",
+  "files": [
+    {
+      "name": "checksums.txt",
+      "size": 825,
+      "sha256": "203d0400efddcf43081b16cfb9dcbc800768361f29021a2adfe2e51d1905e4d7",
+      "url": "https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/checksums.txt"
+    },
+    {
+      "name": "checksums.sig",
+      "size": 64,
+      "sha256": "abdcef9fb26ee78b0cd0021f27b81ace6088b7a4cbe2e9e916ddb43621c96cd8",
+      "url": "https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/checksums.sig"
+    },
+    {
+      "name": "install.sh",
+      "size": 31972,
+      "sha256": "a2c9701a9fc3a148b17f83fbcfa6489071cde4eaeecaf89886a5bcc026be710a",
+      "url": "https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/install.sh"
+    },
+    {
+      "name": "beam2pk-linux-arm.tar.gz",
+      "size": 4470970,
+      "sha256": "56da109cd99f87ab364ce9d2e1faa265b3e32201c6c9006b5a9480a30c07a1ba",
+      "url": "https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/beam2pk-linux-arm.tar.gz"
+    },
+    {
+      "name": "beam2pk-linux-arm64.tar.gz",
+      "size": 4199543,
+      "sha256": "b442ae9dad16d84746d8de9dd08dde4092066cf0f1cbaa7f80daaf026634055c",
+      "url": "https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/beam2pk-linux-arm64.tar.gz"
+    },
+    {
+      "name": "beam2pk-linux-mips.tar.gz",
+      "size": 4402078,
+      "sha256": "eb0f525705ff51fa245ae20af1dc194cd7025710a78f9ac4c6d9a6ff15a111ca",
+      "url": "https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/beam2pk-linux-mips.tar.gz"
+    },
+    {
+      "name": "beam2pk-linux-mipsle.tar.gz",
+      "size": 4340581,
+      "sha256": "fe1eff907f9752c2a0aaec1f0799f74ab64e665c87285c8f0c24fa3d17b974d5",
+      "url": "https://github.com/JughoDorf/Beam2PK/releases/download/v0.21.0/beam2pk-linux-mipsle.tar.gz"
+    }
+  ]
+}
